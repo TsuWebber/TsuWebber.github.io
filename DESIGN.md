@@ -300,7 +300,7 @@ No load animation. The only continuous motion is the dial turning with scroll (e
 - The open menu makes the rest of the page inert and keeps Tab inside the header; opening it from the keyboard moves focus to the first link.
 - The blog subtitle counts the posts the filter shows.
 - The homepage frame loop sleeps when nothing is moving and wakes on scroll, resize, pointer or key input.
-- 960px and below: the header is one row (wordmark, EN/中, menu button). The menu button (two lines that cross into an X) opens the five links as a full-height list under the bar in wide-thin display type, with the current page in gold; Escape or a link closes it, and the page behind does not scroll. menu.js is shared by both pages.
+- 960px and below: the header is one row (wordmark, EN/中, menu button). The menu button (two lines that cross into an X) opens the five links as a full-height list under the bar in wide-thin display type, with the current page in gold; Escape or a link closes it, and the page behind does not scroll. menu.js and shell.js are shared by every page.
 - 960px and below there is no dial: each part's heading says where you are. Spacing tightens (64px between parts and before the timeline, 24px between works, 16px between posts) so the page is a short scroll.
 - Below 560px the English name scales with the screen width so "Webber Hsu" stays on one line; the motto is balanced, and in Chinese it breaks only at punctuation.
 - Footer links sit in two columns with 10px of tap padding; the Heptabase invite takes its own row.

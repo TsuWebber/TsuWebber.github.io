@@ -3,11 +3,10 @@
   document.documentElement.classList.add("js");
 
   var HUB = window.HUB;
-  var UI = {
+  var S = window.SHELL, esc = S.esc, t = S.t, ARROW = S.ARROW, withArrow = S.withArrow;
+  var UI = S.strings({
     en: {
-      wordmark: "Webber Hsu",
       skip: "Skip to work",
-      "nav.build": "Build", "nav.think": "Think", "nav.learn": "Learn", "nav.exp": "Experience", "nav.work": "Projects", "nav.blog": "Blog",
       motto: "I build, write and wander to build a deeper understanding of the world :)",
       "hub.h": "Build, Think, Learn",
       cats: {
@@ -15,11 +14,7 @@
         think: { h: "Think" },
         learn: { h: "Learn" }
       },
-      "foot.h": "Elsewhere",
-      "foot.meta": "Taipei",
       "foot.pending": "Links are on their way.",
-      status: { live: "Live", built: "Built", planned: "Planned" },
-      pending: "Private for now",
       aiTag: "Translated by AI",
       "exp.h": "Experience",
       now: "Now",
@@ -27,17 +22,13 @@
       lanes: { main: "Education & work", side: "Projects", interest: "Interests" },
       ongoing: "ongoing",
       more: function (n) { return n + " more: internships, projects, awards and interests"; },
-      readMore: "Read the story",
       emptyThink: "Nothing here yet.",
       emptyLearn: "Nothing here yet.",
-      allWork: "All projects", details: "About this project",
-      readOn: { medium: "More on Medium", substack: "More on Substack", github: "More on GitHub" },
-      links: { github: "GitHub", linkedin: "LinkedIn", medium: "Medium", substack: "Substack", facebook: "Facebook", heptabase: "Heptabase invite" }
+      allWork: "All projects",
+      readOn: { medium: "More on Medium", substack: "More on Substack", github: "More on GitHub" }
     },
     zh: {
-      wordmark: "徐偉博",
       skip: "跳到作品",
-      "nav.build": "實作", "nav.think": "思考", "nav.learn": "學習", "nav.exp": "經歷", "nav.work": "專案", "nav.blog": "部落格",
       motto: "做產品、寫文章、流浪，對這個世界建立深度的理解:)",
       "hub.h": "實作、思考、學習",
       cats: {
@@ -45,30 +36,23 @@
         think: { h: "思考" },
         learn: { h: "學習" }
       },
-      "foot.h": "其他地方",
-      "foot.meta": "台北",
       "foot.pending": "連結整理中。",
-      status: { live: "上線中", built: "已完成", planned: "規劃中" },
-      pending: "目前不公開",
       "exp.h": "經歷",
       now: "現在",
       types: { work: "工作", school: "學歷", program: "計畫", award: "獲獎", life: "興趣" },
       lanes: { main: "學業與工作", side: "計畫與社團", interest: "興趣" },
       ongoing: "持續中",
       more: function (n) { return "還有 " + n + " 筆：實習、計畫、獎項與興趣"; },
-      readMore: "看這段的文章",
       emptyThink: "這裡還沒有東西。",
       emptyLearn: "這裡還沒有東西。",
-      allWork: "全部專案", details: "看專案介紹",
-      readOn: { medium: "Medium 上還有更多", substack: "Substack 上還有更多", github: "GitHub 上還有更多" },
-      links: { github: "GitHub", linkedin: "LinkedIn", medium: "Medium", substack: "Substack", facebook: "Facebook", heptabase: "Heptabase 邀請連結" }
+      allWork: "全部專案",
+      readOn: { medium: "Medium 上還有更多", substack: "Substack 上還有更多", github: "GitHub 上還有更多" }
     }
-  };
+  });
 
   var SIZES = { 1: 15, 2: 11, 3: 8, 4: 6 };
-  var ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg>';
 
-  var lang = initialLang();
+  var lang = S.lang();
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // The homepage shows at most three per category.
@@ -78,16 +62,7 @@
     return (picked.length ? picked : list).slice(0, PER_CATEGORY);
   }
 
-  function t(o) { return o && typeof o === "object" ? (o[lang] || o.en) : o; }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function orbitName(id) { var o = HUB.orbits.filter(function (x) { return x.id === id; })[0]; return o ? t(o.name) : id; }
-
-  function initialLang() {
-    var saved = null;
-    try { saved = localStorage.getItem("hub-lang"); } catch (e) {}
-    if (saved === "en" || saved === "zh") return saved;
-    return /^zh/i.test(navigator.language || "") ? "zh" : "en";
-  }
 
   var TAG_ICONS = {
     product: '<path d="M12 3 20 7.5v9L12 21 4 16.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
@@ -240,13 +215,6 @@
       '<p class="work-summary">' + esc(t(w.summary)) + "</p>" +
       (links ? '<div class="work-links">' + links + "</div>" : "") + "</li>";
   }
-  // The arrow travels with the last word, so it never wraps onto a line of its own.
-  function withArrow(text) {
-    text = String(text);
-    var cut = text.lastIndexOf(" ");
-    cut = cut < 0 ? text.length - Array.from(text).slice(-2).join("").length : cut + 1;
-    return esc(text.slice(0, cut)) + '<span class="nowrap">' + esc(text.slice(cut)) + ARROW + "</span>";
-  }
   function entryRow(e) {
     return '<li class="entry"><a hreflang="zh-Hant" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + withArrow(t(e.title)) + "</a>" +
       '<p class="entry-meta">' + (e.date ? '<time datetime="' + esc(e.date) + '">' + esc(e.date) + "</time>" : "") +
@@ -396,72 +364,8 @@
     track.insertAdjacentHTML("afterbegin", '<svg class="tl-lines" width="' + W + '" height="100%" aria-hidden="true" focusable="false">' + lines + nodes + names + "</svg>");
   }
 
-  function renderLinks() {
-    var ui = UI[lang];
-    var html = Object.keys(HUB.links).filter(function (k) { return HUB.links[k]; }).map(function (k) {
-      // The Heptabase invite carries the official Heptabase mark, floating at its top-right corner.
-      if (k === "heptabase") {
-        return '<li><a class="ext-invite" href="' + esc(HUB.links[k]) + '" target="_blank" rel="noopener">' +
-          '<span>' + esc(ui.links[k]) + "</span>" + ARROW +
-          '<svg class="invite-logo" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M27.96 24.466a3.495 3.495 0 1 1-6.99 0 3.495 3.495 0 0 1 6.99 0ZM0 20.388V2.913a2.913 2.913 0 0 1 5.825 0c0 .73 0 3.799.002 5.242v1.517c0 .848.501 1.616 1.278 1.956a5.34 5.34 0 0 0 4.115.073l.243-.096a2.145 2.145 0 0 0 1.354-1.994l-.001-2.038a2.913 2.913 0 0 1 5.825 0v17.475a2.913 2.913 0 0 1-5.825 0V18.35c0-.879-.536-1.669-1.353-1.993l-.243-.097a5.34 5.34 0 0 0-4.115.073 2.136 2.136 0 0 0-1.278 1.957v1.517l-.002.582a2.913 2.913 0 0 1-5.825 0Z"/></svg></a></li>';
-      }
-      return '<li><a href="' + esc(HUB.links[k]) + '" target="_blank" rel="noopener">' + esc(ui.links[k]) + ARROW + "</a></li>";
-    }).join("");
-    document.querySelectorAll("[data-links]").forEach(function (ul) { ul.innerHTML = html; });
-    document.querySelector("[data-links-pending]").hidden = !!html;
-  }
-
-  function applyLang() {
-    var ui = UI[lang];
-    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      var v = ui[el.getAttribute("data-i18n")];
-      if (typeof v === "string") el.textContent = v;
-    });
-    document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
-    renderTags();
-    renderDial();
-    renderPanel();
-    renderTimeline();
-    if (typeof measureExp === "function" && exp) measureExp();
-    renderLinks();
-  }
-
-  document.querySelectorAll("[data-lang]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      lang = b.getAttribute("data-lang");
-      try { localStorage.setItem("hub-lang", lang); } catch (e) {}
-      document.documentElement.classList.remove("js"); // no re-entrance animation on language switch
-      applyLang();
-    });
-  });
-
-  // ---------- One clock: the dial eases toward the scroll position ----------
-  // The background's colour patches orbit the page centre as you scroll (about 150° from top to bottom),
-  // eased so they glide rather than track the wheel. Reduced motion: they stay put.
-  var BG = [
-    { k: "gold",  a0: -52, rx: 46, ry: 40 },
-    { k: "ember", a0: -8,  rx: 44, ry: 36 },
-    { k: "blue",  a0: 140, rx: 48, ry: 44 }
-  ];
-  var bgTurn = 0, bgTarget = 0, rootStyle = document.documentElement.style;
-  function stepBackground() {
-    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    var target = bgTarget = reduce.matches ? 0 : (window.scrollY / max) * 150;
-    bgTurn += (target - bgTurn) * (reduce.matches ? 1 : 0.06);
-    BG.forEach(function (p) {
-      var a = (p.a0 + bgTurn) * Math.PI / 180;
-      rootStyle.setProperty("--" + p.k + "-x", (50 + p.rx * Math.cos(a)).toFixed(2) + "%");
-      rootStyle.setProperty("--" + p.k + "-y", (50 + p.ry * Math.sin(a)).toFixed(2) + "%");
-    });
-  }
-
-  // Fixed header: publish its height for sticky offsets and anchor landings, and veil it once the page scrolls.
+  // The header is measured and veiled by the shell; the timeline still needs its height to pin under it.
   var bar = document.querySelector(".bar");
-  function measureBar() { rootStyle.setProperty("--bar-h", bar.offsetHeight + "px"); }
-  window.addEventListener("resize", measureBar);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureBar);
-  measureBar();
 
   // Experience: on wide screens the section is pinned while the page scroll pans the timeline
   // from the newest entry (left) to the oldest (right). On phones the row simply swipes.
@@ -497,29 +401,21 @@
   expWide.addEventListener("change", function () { renderTimeline(); measureExp(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureExp);
 
-  // The frame loop runs only while something is moving: a scroll, a resize, a drag, or the dial and
-  // background still easing toward where the scroll put them. Idle, it stops (battery on phones).
-  var running = false, lastY = -1, still = 0;
-  function tick() {
-    stepExp();
-    bar.classList.toggle("is-scrolled", window.scrollY > 8);
-    stepDial();
-    stepBackground();
-    var moved = window.scrollY !== lastY || dragging || Math.abs(rotTarget - rot) > 0.02 || Math.abs(bgTarget - bgTurn) > 0.05;
-    lastY = window.scrollY;
-    still = moved ? 0 : still + 1;
-    if (still > 20) { running = false; return; }
-    requestAnimationFrame(tick);
-  }
-  function wake() { if (!running) { running = true; still = 0; requestAnimationFrame(tick); } }
-  ["scroll", "resize", "pointermove", "pointerdown", "keydown"].forEach(function (ev) { window.addEventListener(ev, wake, { passive: true }); });
+  // The shell runs one frame loop; the homepage adds the timeline pan and the dial easing to it.
+  S.onFrame(function () { stepExp(); stepDial(); return dragging || Math.abs(rotTarget - rot) > 0.02; });
 
-  applyLang();
+  S.start(UI, function () {
+    lang = S.lang();
+    renderTags();
+    renderDial();
+    renderPanel();
+    renderTimeline();
+    if (exp) measureExp();
+  });
   // Content is drawn by script, so a deep link (#learn, #work-lifeos) is honoured once it exists.
   if (location.hash.length > 1) {
     var target = document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView({ block: "start" });
   }
-  wake();
 })();
 
