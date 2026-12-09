@@ -11,7 +11,12 @@ colors:
   ring-3: "#22252E"
   gold: "#E9B949"
   gold-lit: "#F4CD6A"
+  gold-deep: "#6B4E17"
   ember: "#C2452D"
+  blue: "#486EFF"
+  ring-0: "#6E7486"
+  surface: "#0D0F14"
+  paper: "#FAF9F5"
 typography:
   display:
     fontFamily: "Archivo, Noto Sans TC, PingFang TC, Microsoft JhengHei, system-ui, sans-serif"
@@ -138,6 +143,18 @@ A cold neutral ramp on absolute black, with exactly one warm light source and it
 - **Near Ring** (ring-1): the innermost orbit, predicted (empty) orbits, the language toggle outline, default link underline, scrollbar thumb track.
 - **Mid Ring** (ring-2): standard orbit hairlines and the second footer arc.
 - **Far Ring** (ring-3): row dividers between works and entries, the outermost footer arc.
+- **Lit Ring** (ring-0): a ring lit on hover (dial arcs).
+- **Surface** (surface): raised panels, today only the file preview dialog.
+- **Paper** (paper): the light mat behind diagrams drawn on white.
+
+### Derived colours (styles.css :root)
+Every translucent colour is mixed from a palette colour with `color-mix()`, never written as a raw `rgba()`. A new theme redefines the palette and these follow.
+- `--wash-1` / `--wash-2`: 2% / 5% white fills on dark boxes, chips, code and hover states.
+- `--bar-bg`, `--bar-bg-open`, `--menu-bg`: the header veil (66%), the open header (94%) and the phone menu (97%) of Void.
+- `--scrim` (Void 62%) behind dialogs; `--shadow` (Void 65%) under floating cards.
+- `--glow-warm`, `--glow-ember`, `--glow-cold`: the three background patches.
+- One-off gold tints are written in place as `color-mix(in srgb, var(--gold) N%, transparent)`.
+- Rule: no hex or `rgba()` outside `:root`, in CSS, HTML or JS. The footer SVG takes its colours from `.hr-*` classes.
 
 ### Named Rules
 **The One Light Rule.** Gold is the only warm colour that carries meaning, and it marks the single most important thing in any group: one body on the map, one action in the hero, one status ("Live"). If two things are gold at rest in the same view, one of them is wrong.
@@ -258,9 +275,9 @@ No load animation. The only continuous motion is the dial turning with scroll (e
 - Every claim must be literally true. If a project has no public link, say "Private for now" / 「目前不公開」, not "coming soon".
 
 ## Blog page (blog.html)
-- Same header (Build · Think · Learn · Experience · Blog, with Blog current), background and footer as the homepage.
-- Head: the wide-thin "Blog" / 「部落格」 headline; one line giving the post count, the sources and the sync date; then an All / Medium / Substack segmented pill filter in the language-toggle style.
-- List: grouped by year. The year label sits in a narrow left column (2fr/10fr; stacked below 760px). Rows are item-role titles with an out-arrow, plus month/day and source as tracked metadata, ruled in ring-3. In English mode a title uses its English translation (`title_en` in posts.json, or the homepage title in content.js) when one exists, otherwise the original, marked lang="zh-Hant". Every English title shown is an AI translation and carries a quiet italic "Translated by AI" in Far Dust on its own line beneath the title (blog) or beneath the date (homepage). Proper nouns use their official names, looked up first (The Mentorship, NCCU Consulting Group, Maker In College, NKDA); book titles without an established English edition stay in Chinese.
+- Same header, accretion background and footer as the homepage, in a single reading column (680px plus gutters).
+- Head: the "Blog" / 「部落格」 headline, then All / Medium / Substack as plain text tabs (the active one in Ink with a 1px gold underline).
+- List: grouped by year (15px tracked Far Dust label). Each row is one line: the date (MM.DD, 13px tabular Far Dust) in a 3.4em column, then the title at 17px. Titles should fit one line on desktop; shorten a translation before widening the column. In English mode a title uses `title_en` from posts.json (or the homepage title in content.js), otherwise the original, marked lang="zh-Hant". No source label and no per-row AI tag: the footer says "English translated by AI" once, in English mode only, on every page.
 - Data: posts.json, written by scripts/sync-posts.mjs from the Medium and Substack RSS feeds. It keeps posts that drop out of a feed, skips placeholders, and only bumps its date when the list changes. .github/workflows/sync-posts.yml runs it daily at 06:00 Taipei and commits changes.
 
 ## Experience timeline (homepage, after the dial, before the footer)
@@ -290,7 +307,8 @@ No load animation. The only continuous motion is the dial turning with scroll (e
 - Below 360px the header nav tightens (11px, 12px gaps) so all five links fit.
 
 ## Projects page (works.html; nav label "Projects" / 「專案」)
-- Same shell as the Blog page. A segmented filter like the Blog's: All / Products / Cases （全部 / 產品 / 案例）. Two sections in the blog's year grid: "Products" / 「產品」 (every Build work: the homepage picks first, then finished before planned, each with status, stack, summary and links) and "Cases" / 「案例」 (school, programme, competition and team work from `past` in content.js, written from his Notion project log, Medium and LinkedIn: year, context line with role and ranking, summary, and links to a publicly shared pitch deck or poster and to his own post). Past projects carry a hollow 9px dot.
+- Same shell and column as the Blog page, with the same text-tab filter: All / Products / Cases （全部 / 產品 / 案例）. Two sections: "Products" / 「產品」 (every Build work: homepage picks first, then finished before planned) and "Cases" / 「案例」 (`past` in content.js).
+- Each row: the year in the date column; the name at 17px, linking to the project page, or else to its first outside link (with a small grey out-arrow), or plain Dust text when there is none; a one-line intro (`short` in content.js, cut down from `summary`) at 15px Dust; then the remaining outside links (live app, GitHub, deck, story) as a 13px Far Dust line, underlined in ring-2 and gold only on hover. No dots, status, caps metadata, rankings or long summaries on this page.
 - Past-project write-ups come only from his Medium posts and LinkedIn; nothing is added that those don't say.
 - Homepage Build ends with "All projects" / 「全部專案」 linking here (Think and Learn still link out). Nav: Projects / 專案 sits before Blog; in the phone menu both are the large page links under the hairline.
 
