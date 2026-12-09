@@ -7,7 +7,6 @@
       wordmark: "Webber Hsu", skip: "Skip to projects",
       "nav.build": "Build", "nav.think": "Think", "nav.learn": "Learn", "nav.exp": "Experience", "nav.work": "Projects", "nav.blog": "Blog",
       "work.h": "Projects",
-      "work.sub": "Products I built and still run, and case work from school, programmes and competitions.",
       side: "Products", past: "Cases", "f.all": "All", "f.side": "Products", "f.past": "Cases",
       status: { live: "Live", built: "Built", planned: "Planned" },
       pending: "Private for now", readMore: "Read the story", deck: "Pitch deck", details: "About this project",
@@ -18,7 +17,6 @@
       wordmark: "徐偉博", skip: "跳到專案",
       "nav.build": "實作", "nav.think": "思考", "nav.learn": "學習", "nav.exp": "經歷", "nav.work": "專案", "nav.blog": "部落格",
       "work.h": "專案",
-      "work.sub": "我自己做、還在運作的產品，以及在學校、培訓計畫和競賽裡做過的案例。",
       side: "產品", past: "案例", "f.all": "全部", "f.side": "產品", "f.past": "案例",
       status: { live: "上線中", built: "已完成", planned: "規劃中" },
       pending: "目前不公開", readMore: "看這段的文章", deck: "提案簡報", details: "看專案介紹",
@@ -27,13 +25,6 @@
     }
   };
   var ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg>';
-  function withArrow(text) {
-    text = String(text);
-    var cut = text.lastIndexOf(" ");
-    cut = cut < 0 ? text.length - Array.from(text).slice(-2).join("").length : cut + 1;
-    return esc(text.slice(0, cut)) + '<span class="nowrap">' + esc(text.slice(cut)) + ARROW + "</span>";
-  }
-
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var lang = (function () {
     var saved = null;
@@ -41,33 +32,37 @@
     if (saved === "en" || saved === "zh") return saved;
     return /^zh/i.test(navigator.language || "") ? "zh" : "en";
   })();
-  var SIZES = { 1: 15, 2: 11, 3: 8 };
   function t(o) { return o && typeof o === "object" ? (o[lang] || o.en) : o; }
+  // Each project: year, the name (opens its own page, or else its first outside link), a one-line intro,
+  // then its outside links in a quiet line.
+  function linkTo(url, label, peek, lang) {
+    return '<a href="' + esc(url) + '" target="_blank" rel="noopener"' + (lang ? ' hreflang="' + lang + '"' : "") +
+      (peek ? ' data-peek="' + esc(peek) + '"' : "") + ">" + esc(label) + ARROW + "</a>";
+  }
+  function row(o) {
+    var title = esc(o.name) + (o.href && o.outside ? ARROW : "");
+    title = o.href ? '<a class="work-name" href="' + esc(o.href) + '"' + (o.outside ? ' target="_blank" rel="noopener"' : "") + (o.peek ? ' data-peek="' + esc(o.peek) + '"' : "") + ">" + title + "</a>" : '<span class="work-name">' + title + "</span>";
+    var extra = o.links;
+    return '<li class="work-row" id="work-' + esc(o.id) + '">' +
+      '<span class="post-meta">' + esc(o.year) + "</span>" +
+      '<div class="work-main"><h3 class="post-title">' + title + "</h3>" +
+      (o.intro ? '<p class="work-intro">' + esc(o.intro) + "</p>" : "") +
+      (extra.length ? '<p class="work-more">' + extra.join('<span class="sep" aria-hidden="true">·</span>') + "</p>" : "") +
+      "</div></li>";
+  }
   function workRow(w) {
-    var ui = UI[lang];
-    // A work with its own page gets an inside link first; the rest open outside.
-    var inside = w.page ? '<a class="work-page" href="' + esc(w.page) + '">' + esc(ui.details) + "</a>" : "";   // stays on this site, so no outside-link arrow
-    var links = (w.links || []).filter(function (l) { return l.url; }).map(function (l) {
-      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener"' + (l.peek ? ' data-peek="' + esc(l.peek) + '"' : "") + ">" + esc(t(l.label)) + ARROW + "</a>";
-    }).join("");
-    links = inside + links;
-    if (!links && w.status !== "planned") links = '<span class="work-pending">' + esc(ui.pending) + "</span>";
-    var dot = w.mag === 1 ? "background:var(--gold)" : "";
-    return '<li class="work" id="work-' + esc(w.id) + '" data-status="' + w.status + '">' +
-      '<div class="work-title"><span class="dot" style="--d:' + (SIZES[w.mag] || 11) + "px;" + dot + '" aria-hidden="true"></span><h3>' + esc(t(w.name)) + "</h3></div>" +
-      '<p class="work-meta"><span>' + esc(t(w.year)) + '</span><span class="status" data-s="' + w.status + '">' + esc(ui.status[w.status]) + "</span>" + (w.stack ? "<span>" + esc(t(w.stack)) + "</span>" : "") + "</p>" +
-      '<p class="work-summary">' + esc(t(w.summary)) + "</p>" +
-      (links ? '<div class="work-links">' + links + "</div>" : "") + "</li>";
+    var ext = (w.links || []).filter(function (l) { return l.url; });
+    var first = !w.page && ext[0];
+    return row({ id: w.id, year: t(w.year), name: t(w.name), intro: t(w.short) || t(w.summary),
+      href: w.page || (first && first.url), outside: !w.page && !!first, peek: first && first.peek,
+      links: (first ? ext.slice(1) : ext).map(function (l) { return linkTo(l.url, t(l.label), l.peek); }) });
   }
   function pastRow(p) {
     var ui = UI[lang];
-    return '<li class="work is-past" id="work-' + esc(p.id) + '">' +
-      '<div class="work-title"><span class="dot" style="--d:9px;background:none;border:1px solid var(--ink-3)" aria-hidden="true"></span><h3>' + esc(t(p.name)) + "</h3></div>" +
-      '<p class="work-meta"><span>' + esc(p.year) + "</span><span>" + esc(t(p.context)) + "</span></p>" +
-      '<p class="work-summary">' + esc(t(p.summary)) + "</p>" +
-      ((p.deck || p.link) ? '<div class="work-links">' +
-        (p.deck ? '<a href="' + esc(p.deck) + '" target="_blank" rel="noopener"' + (p.deckPeek ? ' data-peek="' + esc(p.deckPeek) + '"' : "") + ">" + esc(t(p.deckLabel) || ui.deck) + ARROW + "</a>" : "") +
-        (p.link ? '<a href="' + esc(p.link) + '" target="_blank" rel="noopener" hreflang="zh-Hant"' + (p.linkPeek ? ' data-peek="' + esc(p.linkPeek) + '"' : "") + ">" + esc(ui.readMore) + ARROW + "</a>" : "") + "</div>" : "") + "</li>";
+    var links = [];
+    if (p.deck) links.push(linkTo(p.deck, t(p.deckLabel) || ui.deck, p.deckPeek));
+    if (p.link) links.push(linkTo(p.link, ui.readMore, p.linkPeek, "zh-Hant"));
+    return row({ id: p.id, year: p.year, name: t(p.name), intro: t(p.short) || t(p.summary), links: links });
   }
   var filter = "all";
   function renderWorks() {
@@ -80,8 +75,8 @@
     // The filter shows both groups, or only products, or only cases.
     var showSide = filter !== "past", showPast = filter !== "side";
     document.querySelector("[data-works]").innerHTML =
-      (!showSide ? "" : '<section class="year" aria-labelledby="w-side"><h2 class="year-h" id="w-side">' + esc(ui.side) + '</h2><ol class="works">' + side.map(workRow).join("") + "</ol></section>") +
-      (past.length && showPast ? '<section class="year" aria-labelledby="w-past"><h2 class="year-h" id="w-past">' + esc(ui.past) + '</h2><ol class="works">' + past.map(pastRow).join("") + "</ol></section>" : "");
+      (!showSide ? "" : '<section class="year" aria-labelledby="w-side"><h2 class="year-h" id="w-side">' + esc(ui.side) + '</h2><ol class="work-rows">' + side.map(workRow).join("") + "</ol></section>") +
+      (past.length && showPast ? '<section class="year" aria-labelledby="w-past"><h2 class="year-h" id="w-past">' + esc(ui.past) + '</h2><ol class="work-rows">' + past.map(pastRow).join("") + "</ol></section>" : "");
   }
 
   function renderLinks() {
@@ -101,18 +96,18 @@
     var ui = UI[lang];
     document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
     document.querySelectorAll("[data-i18n]").forEach(function (el) { var v = ui[el.getAttribute("data-i18n")]; if (typeof v === "string") el.textContent = v; });
-    document.querySelector("[data-filter]").addEventListener("click", function (e) {
+    document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+    renderLinks();
+    renderWorks();
+  }
+
+  document.querySelector("[data-filter]").addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) return;
     filter = b.getAttribute("data-src");
     document.querySelectorAll("[data-filter] button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
     renderWorks();
   });
-
-  document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
-    renderLinks();
-    renderWorks();
-  }
 
   document.querySelectorAll("[data-lang]").forEach(function (b) {
     b.addEventListener("click", function () {

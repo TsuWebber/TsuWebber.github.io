@@ -6,10 +6,8 @@
       wordmark: "Webber Hsu", skip: "Skip to posts",
       "nav.build": "Build", "nav.think": "Think", "nav.learn": "Learn", "nav.exp": "Experience", "nav.work": "Projects", "nav.blog": "Blog",
       "blog.h": "Blog",
-      sub: function (n, d, src) { return n + " posts from " + (src || "Medium and Substack") + ". Synced " + d + "."; },
       "f.all": "All",
       empty: "No posts here yet.",
-      aiTag: "Translated by AI",
       failed: "Couldn’t load the post list. Try again in a moment.",
       "foot.h": "Elsewhere", "foot.meta": "Taipei",
       links: { github: "GitHub", linkedin: "LinkedIn", medium: "Medium", substack: "Substack", facebook: "Facebook", heptabase: "Heptabase invite" }
@@ -18,7 +16,6 @@
       wordmark: "徐偉博", skip: "跳到文章",
       "nav.build": "實作", "nav.think": "思考", "nav.learn": "學習", "nav.exp": "經歷", "nav.work": "專案", "nav.blog": "部落格",
       "blog.h": "部落格",
-      sub: function (n, d, src) { return (src || "Medium 與 Substack") + " 上的 " + n + " 篇文章，" + d + " 同步。"; },
       "f.all": "全部",
       empty: "這裡還沒有文章。",
       failed: "文章清單載入失敗，請稍後再試。",
@@ -27,7 +24,6 @@
     }
   };
   var ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg>';
-  var SOURCE_NAME = { medium: "Medium", substack: "Substack" };
   function withArrow(text) {
     text = String(text);
     var cut = text.lastIndexOf(" ");
@@ -55,8 +51,6 @@
     if (failed) { el.innerHTML = '<p class="empty">' + esc(ui.failed) + "</p>"; return; }
     if (!data) return;
     var posts = data.posts.filter(function (p) { return filter === "all" || p.source === filter; });
-    // The subtitle counts what is shown: all posts, or only the chosen platform's.
-    document.querySelector("[data-blog-sub]").textContent = ui.sub(posts.length, data.updated, filter === "all" ? null : SOURCE_NAME[filter]);
     if (!posts.length) { el.innerHTML = '<p class="empty">' + esc(ui.empty) + "</p>"; return; }
     var years = [], byYear = {};
     posts.forEach(function (p) {
@@ -67,12 +61,11 @@
     el.innerHTML = years.map(function (y) {
       return '<section class="year" aria-labelledby="y' + y + '"><h2 class="year-h" id="y' + y + '">' + y + '</h2><ol class="posts">' +
         byYear[y].map(function (p) {
-          // English titles are AI translations; say so on every one that shows.
+          // Most English titles are AI translations; the footer says so once, on every page.
           var en = lang === "en" && (p.title_en || EN_TITLES[norm(p.url)]);
           return '<li class="post"><a href="' + esc(p.url) + '" target="_blank" rel="noopener" hreflang="zh-Hant">' +
-            '<span class="post-title"' + (en ? "" : ' lang="zh-Hant"') + ">" + withArrow(en || p.title) +
-            (en && p.title_en_by !== "author" ? '<span class="ai-tag">' + esc(UI.en.aiTag) + "</span>" : "") + "</span>" +
-            '<span class="post-meta"><time datetime="' + esc(p.date) + '">' + esc(p.date.slice(5).replace("-", "/")) + "</time><span>" + SOURCE_NAME[p.source] + "</span></span></a></li>";
+            '<span class="post-meta"><time datetime="' + esc(p.date) + '">' + esc(p.date.slice(5).replace("-", ".")) + "</time></span>" +
+            '<span class="post-title"' + (en ? "" : ' lang="zh-Hant"') + ">" + esc(en || p.title) + ARROW + "</span></a></li>";
         }).join("") + "</ol></section>";
     }).join("");
   }

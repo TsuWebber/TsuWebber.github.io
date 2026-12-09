@@ -140,6 +140,7 @@ window.HUB = {
       orbit: "build", mag: 1,
       name: { en: "LifeOS", zh: "LifeOS" },
       status: "live", year: { en: "2026", zh: "2026" },
+      short: { en: "A life dashboard across eight areas of life, from the road you've walked to OKRs for today.", zh: "橫跨八個人生面向的人生儀表板，從回顧走過的路到把年度 OKR 拆到每天。" },
       summary: {
         en: "A life dashboard across eight areas of life: a map of the road you've walked, OKRs from the year down to today, and soon three possible five-year futures.",
         zh: "橫跨八個人生面向的人生儀表板：回顧走過的路、用 OKR 把年度目標拆到每天，之後還能並排想像三種五年人生。"
@@ -154,6 +155,7 @@ window.HUB = {
       orbit: "build", mag: 2,
       name: { en: "Referee Aide", zh: "籃球裁判助理" },
       status: "built", year: { en: "2026", zh: "2026" },
+      short: { en: "A Claude Code agent for FIBA rules that cites the article and source in every answer.", zh: "用 Claude Code 打造的 FIBA 規則 agent，每個答案都附條號與出處。" },
       summary: {
         en: "A Claude Code agent for FIBA rules, official interpretations and 2PO/3PO mechanics. Every answer cites the article and source, tested on a 66-question eval set.",
         zh: "用 Claude Code 打造的 agent，涵蓋 FIBA 規則、官方解釋與 2PO／3PO 裁判法。每個答案都附條號與出處，並用 66 題評測集測過。"
@@ -167,6 +169,7 @@ window.HUB = {
       orbit: "build", mag: 2,
       name: { en: "EchoTrail", zh: "EchoTrail" },
       status: "built", year: { en: "2026", zh: "2026" },
+      short: { en: "A career-reflection product where an AI coach draws out your story. I co-wrote the MVP spec.", zh: "AI 教練引導你講出職涯經歷的反思產品，我共同撰寫 MVP 規格。" },
       summary: {
         en: "A career-reflection product from The Mentorship's PM × engineering project: an AI coach draws out your career story, sets it against your record to show where things feel off, and builds a self-portrait over time. I co-wrote and kept the MVP spec in Git with another PM, for two engineers and two mentors.",
         zh: "曼陀號 PM × 工程師合作專案的職涯反思產品：AI 教練一問一答引導你講出職涯經歷，和客觀紀錄交叉比對找出落差，並隨時間累積成一份自我畫像。我和另一位 PM 一起撰寫並維護放在 Git 的 MVP 規格，給兩位工程師和兩位 mentor 使用。"
@@ -183,6 +186,7 @@ window.HUB = {
       orbit: "build", mag: 2,
       name: { en: "Flexbox RPG", zh: "Flexbox 勇者傳說" },
       status: "live", year: { en: "2026", zh: "2026" },
+      short: { en: "A browser game for learning CSS Flexbox: break each monster's layout spell before time runs out.", zh: "學 CSS Flexbox 的網頁遊戲：在倒數結束前破解怪物的排版魔法。" },
       summary: {
         en: "A browser game for learning CSS Flexbox: four monsters cast scrambled layouts, and you break each spell with the right justify-content and align-items before the timer runs out, by clicking or by typing.",
         zh: "學 CSS Flexbox 的網頁遊戲：四隻怪物用排版施法，你要在倒數結束前答出正確的 justify-content 和 align-items 破解它，可以點選也可以打字。"
@@ -200,6 +204,7 @@ window.HUB = {
       orbit: "build", mag: 2,
       name: { en: "PM Workflow Skills", zh: "PM 工作流 Skills" },
       status: "built", year: { en: "2026", zh: "2026" },
+      short: { en: "The 11 Claude Code skills I use every day as a software PM, from spec to release.", zh: "我身為軟體 PM 每天在用的 11 個 Claude Code skill，從寫規格到上線。" },
       summary: {
         en: "The 11 Claude Code skills I use every day as a software PM, from specs in Git through review, Jira tickets and release, all in Traditional Chinese.",
         zh: "我身為軟體 PM 每天在用的 11 個 Claude Code skill：從寫規格、審查、開 Jira 票到上線，規格放在 Git 裡用 PR 迭代。"
@@ -219,6 +224,7 @@ window.HUB = {
       name: { en: "StormPlay Launch Strategy", zh: "StormPlay 雲端遊戲平台上市策略" },
       year: "2024",
       context: { en: "NCCU Consulting Group · client project with Cooler Master · team of 6", zh: "政大管理顧問社・Cooler Master 實體業主專案・6 人團隊" },
+      short: { en: "Market segments, target users and revenue paths for Cooler Master's cloud gaming platform.", zh: "替 Cooler Master 的雲端遊戲平台釐清市場區隔、目標客群與獲利方向。" },
       summary: {
         en: "Segmented the gaming market, defined StormPlay's target users and found where the cloud gaming platform could make money, with recommendations on direct revenue and the indirect value it could bring to Cooler Master's hardware business.",
         zh: "釐清遊戲產業的市場區隔，定義 StormPlay 的目標客群並找出商業機會，對 Cooler Master 提出直接獲利與帶給硬體本業間接價值的策略建議。"
@@ -232,6 +238,7 @@ window.HUB = {
       name: { en: "RealitySync", zh: "RealitySync" },
       year: "2024",
       context: { en: "Solana Hackathon · PM · 2nd in Taiwan", zh: "Solana 黑客松・PM・台灣區第 2 名" },
+      short: { en: "An optimistic oracle on Solana. I drove the idea, research, business model and go-to-market.", zh: "Solana 鏈上的樂觀預言機，我負責發想、市場研究、商業模式與 GTM。" },
       summary: {
         en: "An optimistic oracle on Solana. In a team of two PMs and three engineers I drove the idea, market research, business model and go-to-market, drew the flowcharts and wrote the product requirements the prototype was built from.",
         zh: "Solana 鏈上的樂觀預言機。在 2 位 PM、3 位工程師的團隊裡，我負責項目發想、市場研究、商業模式與 Go-To-Market，繪製 Flowchart，並寫出工程師據以實作 Prototype 的產品需求。"
@@ -244,6 +251,7 @@ window.HUB = {
       name: { en: "Takeit Career Forum", zh: "Takeit 伸手牌職涯論壇" },
       year: "2024",
       context: { en: "Online content product strategy course · solo", zh: "網路內容產品策略與規劃課程・個人作業" },
+      short: { en: "A full product proposal for a career platform: interviews, customer journey, user stories and an MRD.", zh: "替職涯平台做的完整產品提案：訪談、Customer Journey、User Story 與 MRD。" },
       summary: {
         en: "A full product proposal for the career platform I was working on outside school: interviews, a customer journey, user stories and an MRD.",
         zh: "替我在校外實際參與運營的職涯平台，做出完整的產品提案：質化訪談、Customer Journey、User Story 與 MRD 產品文件。"
@@ -257,6 +265,7 @@ window.HUB = {
       name: { en: "Venus Razor: Taiwan Market Entry", zh: "Venus 女性除毛刀台灣市場進入策略" },
       year: "2023",
       context: { en: "NCCU Consulting Group · team of 7 · 1st of 5", zh: "政大管理顧問社・7 人團隊・5 組中第 1 名" },
+      short: { en: "A Taiwan entry plan aiming for 20% market share, from competitor analysis to channels and campaigns.", zh: "以 20% 市占為目標的台灣市場進入策略，從競爭分析到通路與檔期。" },
       summary: {
         en: "A Taiwan entry plan aiming for a 20% market share: market size and growth, competitors across product, packaging, pricing, retail, marketing and customer value, then media, channel and campaign strategy.",
         zh: "以 20% 市占為目標的台灣市場進入策略：市場規模與成長率、從產品、包裝、定價、零售、行銷溝通與客戶價值六個面向做競爭分析，再設計媒體、通路與檔期策略。"
@@ -269,6 +278,7 @@ window.HUB = {
       name: { en: "REN: Japan Market Entry", zh: "韌REN 無鋼圈內衣日本市場進入策略" },
       year: "2023",
       context: { en: "NKDA course project · lead · 2nd of 5", zh: "中華知識生產力協會課程專案・主責・5 組中第 2 名" },
+      short: { en: "Japan market entry for a wire-free bra, with interviews found through my own network.", zh: "無鋼圈內衣的日本市場進入策略，透過個人人脈找到日本女性受訪。" },
       summary: {
         en: "Japan market entry for a wire-free bra: market research, target customers, channels and pricing, and marketing. With little access to users, I reached two Japanese women through my own network for interviews.",
         zh: "無鋼圈內衣的日本市場進入策略：市場研究、目標客群、通路與定價、行銷策略。使用者研究不易，我透過個人人脈訪談了兩位日本女性。"
@@ -281,6 +291,7 @@ window.HUB = {
       name: { en: "Emonono", zh: "Emonono" },
       year: "2023",
       context: { en: "YEF Young Entrepreneur Program · project lead · 2nd of 7", zh: "未來創業人 YEF・專案主責・7 組中第 2 名" },
+      short: { en: "An app that helps victims of psychological abuse gather evidence and compare it with court rulings.", zh: "協助精神暴力受害者蒐證、並用 AI 比對裁判書的 App。" },
       summary: {
         en: "An app to help victims of psychological abuse before, during and after: education, recording guides and a discreet recording feature for evidence, then transcription and an AI score for how closely it matches court rulings on psychological abuse. I ran project management, customer and pain analysis, and the business model.",
         zh: "協助精神暴力受害者的 App：事件發生前的教育、發生當下的錄音教學與秘密錄音蒐證、發生後的逐字稿與 AI 比對司法院裁判書的精神暴力符合率。我主責專案管理、目標客群與痛點分析、商業模式。"
@@ -293,6 +304,7 @@ window.HUB = {
       name: { en: "Ziyouzhiqiu: User Research and Website", zh: "自由之丘使用者研究與網站" },
       year: "2023",
       context: { en: "New media course · team of 6 · 2nd of 6", zh: "新媒體創藝行動家・6 人團隊・6 組中第 2 名" },
+      short: { en: "User research and a website for a restaurant. I led the research and learned Figma along the way.", zh: "替餐廳做使用者研究與網站，我負責研究，也在過程中學了 Figma。" },
       summary: {
         en: "User research and a website for a restaurant. I led the user research and impact assessment, and learned Figma and UI/UX design along the way.",
         zh: "替餐廳做使用者研究與網站。我主要負責使用者研究與效益評估，也在過程中學了 Figma 與 UI/UX 設計。"
@@ -304,6 +316,7 @@ window.HUB = {
       name: { en: "Netflix Subscription Case", zh: "NETFLIX 訂閱制商模個案分析" },
       year: "2022",
       context: { en: "STCC Startup Case Competition · team lead · 1st of 4", zh: "STCC 新創個案競賽・組長・4 組中第 1 名" },
+      short: { en: "Two weeks breaking down Netflix's subscription metrics into ideas for tiers and content.", zh: "兩週拆解 Netflix 訂閱指標，提出會員分級與內容策略。" },
       summary: {
         en: "Two weeks reading Netflix's financials and breaking down subscription metrics, proposing better membership tiers to lift revenue and stronger IP content to cut churn. I led a team formed on the day, planned the schedule and brought in mentors.",
         zh: "兩週內判讀財報、拆解訂閱制關鍵指標，提出改善會員分級以提升營收、強化高品質 IP 內容以降低流失。我擔任組長，負責現場組成團隊的分工、排程與業師安排。"
@@ -315,6 +328,7 @@ window.HUB = {
       name: { en: "Sanfang Oil Shop: Online Marketing", zh: "三芳油行線上行銷" },
       year: "2022",
       context: { en: "Maker In College course · project lead · 2nd of 7", zh: "大學新創行動家課程・專案主責・7 組中第 2 名" },
+      short: { en: "Brand work for a traditional oil shop near NCCU: hand-drawn recipes, a brand site and SEO.", zh: "替政大附近的三芳油行經營品牌：手繪食譜、品牌網頁與 SEO。" },
       summary: {
         en: "Worked with a traditional oil shop near NCCU on its brand: hand-drawn recipes for its Facebook page, a brand site and SEO. My first time leading a project; the work was carried out with the owner.",
         zh: "與政大附近的傳統商家三芳油行合作，用手繪食譜經營 FB 粉專、建立品牌網頁並做 SEO。這是我第一次擔任專案主責，成果也實際與業主合作落地。"
