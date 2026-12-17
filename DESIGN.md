@@ -280,6 +280,13 @@ No load animation. The only continuous motion is the dial turning with scroll (e
 - List: grouped by year (15px tracked Far Dust label). Each row is one line: the date (MM.DD, 13px tabular Far Dust) in a 3.4em column, then the title at 17px. Titles should fit one line on desktop; shorten a translation before widening the column. In English mode a title uses `title_en` from posts.json (or the homepage title in content.js), otherwise the original, marked lang="zh-Hant". No source label and no per-row AI tag: the footer says "English translated by AI" once, in English mode only, on every page.
 - Data: posts.json, written by scripts/sync-posts.mjs from the Medium and Substack RSS feeds. It keeps posts that drop out of a feed, skips placeholders, and only bumps its date when the list changes. .github/workflows/sync-posts.yml runs it daily at 06:00 Taipei and commits changes.
 
+## Murmurs page (murmurs.html)
+- One considered point of view per murmur, agreed with him before it goes up. Same shell and 680px column as the Blog page; no subtitle, no filter.
+- List: the Blog page's rows, grouped by year: the date (MM.DD) and the title, which states the point. The title opens the murmur.
+- One murmur (`murmurs.html?p=YYYY-MM-DD`): the "← All murmurs" back link, the title as the page H1 (clamp(1.75rem, 3.2vw, 2.25rem), weight 500, normal width), the date in 13px Far Dust, then the text at 18px/2 in Ink (17px/1.95 on phones). A reading view: the usual black ground with the glow at 40% and held still while scrolling, the usual header, and a footer cut down to the copyright line.
+- Written in Chinese only and marked lang="zh-Hant" in both languages; only the page chrome translates.
+- Data: one Markdown file per murmur, `murmurs/YYYY-MM-DD.md` with a `title` in its front matter, listed in `murmurs/index.json`. Drafts sit in `murmurs/drafts/` (git-ignored, because the repo is public) and show only on localhost, marked "Draft" / 「草稿」.
+
 ## Experience timeline (homepage, after the dial, before the footer)
 - Three lines, newest on the left (so the current role is in view as soon as the map pins), with entries evenly spaced in time order (268px slots on desktop, 230px on phones) from `timeline` in content.js. Each entry has a `lane` and prints its own dates. Dates come from the CV, his posts, or him directly; the current employer is not named and no internal metrics appear.
   - **Main line, "Education & work" / 「學業與工作」** (BBA, internships, MBA exchange, current role): a 2-unit Dust rail with solid 6px nodes and labels above the line in a larger 112-width display. The rail turns gold (2.5 units) from the current role back to the fork at the left, and only the current role gets the gold node and date.
@@ -305,6 +312,7 @@ No load animation. The only continuous motion is the dial turning with scroll (e
 - Below 560px the English name scales with the screen width so "Webber Hsu" stays on one line; the motto is balanced, and in Chinese it breaks only at punctuation.
 - Footer links sit in two columns with 10px of tap padding; the Heptabase invite takes its own row.
 - Below 360px the header nav tightens (11px, 12px gaps) so all five links fit.
+- 961 to 1180px: the seven header links tighten (.08em tracking, s3 gaps) to stay on one line.
 
 ## Projects page (works.html; nav label "Projects" / 「專案」)
 - Same shell and column as the Blog page, with the same text-tab filter: All / Products / Cases （全部 / 產品 / 案例）. Two sections: "Products" / 「產品」 (every Build work: homepage picks first, then finished before planned) and "Cases" / 「案例」 (`past` in content.js).

@@ -4,3 +4,6 @@
 # OS and editor clutter
 .DS_Store
 Thumbs.db
+
+# Murmur drafts stay on this computer until they are published
+murmurs/drafts/

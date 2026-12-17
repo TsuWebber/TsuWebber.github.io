@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-bg="accretion">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murmurs · Webber Hsu</title>
+<meta name="description" content="Short takes by Webber Hsu (徐偉博), one thought at a time.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://tsuwebber.github.io/murmurs.html">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Webber Hsu">
+<meta property="og:url" content="https://tsuwebber.github.io/murmurs.html">
+<meta property="og:title" content="Murmurs · Webber Hsu 徐偉博">
+<meta property="og:description" content="Short takes by Webber Hsu (徐偉博), one thought at a time.">
+<meta property="og:image" content="https://tsuwebber.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Webber Hsu 徐偉博 — I build, write and wander to build a deeper understanding of the world.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..800&family=Noto+Sans+TC:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>
+// One murmur (?p=…) opens in the reading view: set before first paint so nothing flashes.
+if (new URLSearchParams(location.search).has("p")) {
+  document.documentElement.classList.add("is-reading");
+}
+</script>
+</head>
+<body class="page-blog page-murmur">
+<a class="skip" href="#murmurs" data-i18n="skip">Skip to murmurs</a>
+
+<header class="bar">
+  <a class="wordmark" href="index.html" data-i18n="wordmark">Webber Hsu</a>
+  <nav id="primary-nav" aria-label="Primary">
+    <span class="menu-label" data-menu-label aria-hidden="true"></span>
+    <a href="index.html#build" data-i18n="nav.build">Build</a>
+    <a href="index.html#think" data-i18n="nav.think">Think</a>
+    <a href="index.html#learn" data-i18n="nav.learn">Learn</a>
+    <a href="index.html#experience" data-i18n="nav.exp">Experience</a>
+    <a href="works.html" class="nav-page" data-i18n="nav.work">Projects</a>
+    <a href="blog.html" class="nav-page" data-i18n="nav.blog">Blog</a>
+    <a href="murmurs.html" class="nav-page is-current" aria-current="page" data-i18n="nav.murmur">Murmurs</a>
+    <div class="menu-ext" data-menu-ext></div>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false">中</button>
+  </div>
+  <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+</header>
+
+<main id="top" class="blog">
+  <header class="blog-head" data-head>
+    <h1 class="blog-h" data-i18n="murmur.h">Murmurs</h1>
+  </header>
+  <div id="murmurs" class="blog-list" data-murmurs></div>
+</main>
+
+<footer class="foot" aria-labelledby="foot-h">
+  <h2 id="foot-h" class="foot-h" data-i18n="foot.h">Elsewhere</h2>
+  <ul class="ext ext-foot" data-links></ul>
+  <p class="foot-meta"><span>© 2026 Webber Hsu</span><span><span data-i18n="foot.meta">Taipei</span><span class="foot-ai"> · English translated by AI</span></span></p>
+  <svg class="horizon-rise" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="beam2" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" class="hr-deep"/>
+        <stop offset=".35" class="hr-gold"/>
+        <stop offset=".6" class="hr-lit"/>
+        <stop offset="1" class="hr-deep"/>
+      </linearGradient>
+    </defs>
+    <circle class="hr-far" cx="500" cy="520" r="470" fill="none"/>
+    <circle class="hr-mid" cx="500" cy="520" r="395" fill="none"/>
+    <circle cx="500" cy="520" r="318" fill="none" stroke="url(#beam2)" stroke-width="6"/>
+    <circle class="hr-disc" cx="500" cy="520" r="304" stroke-opacity=".8"/>
+  </svg>
+</footer>
+
+<script src="content.js"></script>
+<script src="shell.js"></script>
+<script src="menu.js"></script>
+<script src="markdown.js"></script>
+<script src="murmurs.js"></script>
+</body>
+</html>

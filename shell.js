@@ -14,7 +14,7 @@
   var SHARED = {
     en: {
       wordmark: "Webber Hsu",
-      "nav.build": "Build", "nav.think": "Think", "nav.learn": "Learn", "nav.exp": "Experience", "nav.work": "Projects", "nav.blog": "Blog",
+      "nav.build": "Build", "nav.think": "Think", "nav.learn": "Learn", "nav.exp": "Experience", "nav.work": "Projects", "nav.blog": "Blog", "nav.murmur": "Murmurs",
       "foot.h": "Elsewhere", "foot.meta": "Taipei",
       status: { live: "Live", built: "Built", planned: "Planned" },
       pending: "Private for now", readMore: "Read the story", details: "About this project",
@@ -22,7 +22,7 @@
     },
     zh: {
       wordmark: "徐偉博",
-      "nav.build": "實作", "nav.think": "思考", "nav.learn": "學習", "nav.exp": "經歷", "nav.work": "專案", "nav.blog": "部落格",
+      "nav.build": "實作", "nav.think": "思考", "nav.learn": "學習", "nav.exp": "經歷", "nav.work": "專案", "nav.blog": "部落格", "nav.murmur": "Murmur",
       "foot.h": "其他地方", "foot.meta": "台北",
       status: { live: "上線中", built: "已完成", planned: "規劃中" },
       pending: "目前不公開", readMore: "看這段的文章", details: "看專案介紹",
@@ -108,7 +108,7 @@
   // ---------- Background: on accretion pages the three colour patches orbit the centre as you scroll ----------
   // About 150° from top to bottom, eased so they glide rather than track the wheel. Reduced motion: they stay put.
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var drift = root.getAttribute("data-bg") === "accretion";
+  var drift = root.getAttribute("data-bg") === "accretion" && !root.classList.contains("is-reading");   // a reading view holds still
   var BG = [{ k: "gold", a0: -52, rx: 46, ry: 40 }, { k: "ember", a0: -8, rx: 44, ry: 36 }, { k: "blue", a0: 140, rx: 48, ry: 44 }];
   var bgTurn = 0, bgTarget = 0;
   function stepBackground() {
