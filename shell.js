@@ -22,7 +22,7 @@
     },
     zh: {
       wordmark: "徐偉博",
-      "nav.work": "專案", "nav.blog": "部落格", "nav.murmur": "Murmur",
+      "nav.work": "專案", "nav.blog": "部落格", "nav.murmur": "隨筆",
       "foot.h": "其他地方", "foot.meta": "台北",
       status: { live: "上線中", built: "已完成", planned: "規劃中" },
       pending: "目前不公開", readMore: "看這段的文章", details: "看專案介紹",

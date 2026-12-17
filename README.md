@@ -23,7 +23,7 @@ Webber Hsu（徐偉博）的個人網站，中英雙語：<https://tsuwebber.git
 | `works.html`、`works.js` | 專案頁 |
 | `works/*.html`、`projects.js`、`project.js` | 各專案的介紹頁，內容在 `projects.js` |
 | `blog.html`、`blog.js`、`posts.json` | Blog 頁，列出 Medium 與 Substack 的全部文章 |
-| `murmurs.html`、`murmurs.js`、`murmurs/` | Murmur 頁，一篇一個 Markdown 檔 |
+| `murmurs.html`、`murmurs.js`、`murmurs/` | Murmur（中文顯示「隨筆」）頁，一篇一個 Markdown 檔 |
 | `markdown.js` | 把 Markdown 轉成 HTML，Murmur 頁和專案頁共用 |
 | `peek.js` | 連結的預覽卡片 |
 | `scripts/sync-posts.mjs` | 把 Medium、Substack 的新文章同步進 `posts.json` |

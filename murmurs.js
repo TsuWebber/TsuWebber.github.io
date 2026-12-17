@@ -10,7 +10,7 @@
   var S = window.SHELL, esc = S.esc;
   var UI = S.strings({
     en: { skip: "Skip to murmurs", "murmur.h": "Murmurs", back: "All murmurs", draft: "Draft", empty: "Nothing here yet.", missing: "This murmur isn’t here.", failed: "Couldn’t load the murmurs. Try again in a moment." },
-    zh: { skip: "跳到內容", "murmur.h": "Murmur", back: "全部 Murmur", draft: "草稿", empty: "這裡還沒有內容。", missing: "找不到這一篇。", failed: "內容載入失敗，請稍後再試。" }
+    zh: { skip: "跳到內容", "murmur.h": "隨筆", back: "全部隨筆", draft: "草稿", empty: "這裡還沒有內容。", missing: "找不到這一篇。", failed: "內容載入失敗，請稍後再試。" }
   });
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var id = new URLSearchParams(location.search).get("p");   // null on the list

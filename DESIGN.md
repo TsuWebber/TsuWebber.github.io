@@ -284,6 +284,7 @@ No load animation. The only continuous motion is the dial turning with scroll (e
 - One considered point of view per murmur, agreed with him before it goes up. Same shell and 680px column as the Blog page; no subtitle, no filter.
 - List: the Blog page's rows, grouped by year: the date (MM.DD) and the title, which states the point. The title opens the murmur.
 - One murmur (`murmurs.html?p=YYYY-MM-DD`): the "← All murmurs" back link, the title as the page H1 (clamp(1.75rem, 3.2vw, 2.25rem), weight 500, normal width), the date in 13px Far Dust, then the text at 18px/2 in Ink (17px/1.95 on phones). A reading view: the usual black ground with the glow at 40% and held still while scrolling, the usual header, and a footer cut down to the copyright line.
+- Named "Murmurs" in English and 「隨筆」 in Chinese (nav, heading, and the back link "← 全部隨筆").
 - Written in Chinese only and marked lang="zh-Hant" in both languages; only the page chrome translates.
 - Data: one Markdown file per murmur, `murmurs/YYYY-MM-DD.md` with a `title` in its front matter, listed in `murmurs/index.json`. Drafts sit in `murmurs/drafts/` (git-ignored, because the repo is public) and show only on localhost, marked "Draft" / 「草稿」.
 
