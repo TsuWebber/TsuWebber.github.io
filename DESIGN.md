@@ -281,12 +281,12 @@ No load animation. The only continuous motion is the dial turning with scroll (e
 - Data: posts.json, written by scripts/sync-posts.mjs from the Medium and Substack RSS feeds. It keeps posts that drop out of a feed, skips placeholders, and only bumps its date when the list changes. .github/workflows/sync-posts.yml runs it daily at 06:00 Taipei and commits changes.
 
 ## Murmurs page (murmurs.html)
-- One considered point of view per murmur, agreed with him before it goes up. Same shell and 680px column as the Blog page; no subtitle, no filter.
-- List: the Blog page's rows, grouped by year: the date (MM.DD) and the title, which states the point. The title opens the murmur.
-- One murmur (`murmurs.html?p=YYYY-MM-DD`): the "← All murmurs" back link, the title as the page H1 (clamp(1.75rem, 3.2vw, 2.25rem), weight 500, normal width), the date in 13px Far Dust, then the text at 18px/2 in Ink (17px/1.95 on phones). A reading view: the usual black ground with the glow at 40% and held still while scrolling, the usual header, and a footer cut down to the copyright line.
+- A stream of short, casual notes, not essays. Same shell and 680px column as the Blog page; no subtitle, no filter yet.
+- Stream: every note in full, newest first, split by ring-3 hairlines (s5 above and below). Each note opens with a 13px Far Dust line: the date (YYYY.MM.DD, which links to the note on its own), its number (#1 is the oldest published note), and "Draft" / 「草稿」 on drafts. Then the text at 17px/1.95 in Ink (16px/1.9 on phones). No titles; an optional `title` renders as a small 1.25rem heading.
+- One note (`murmurs.html?p=YYYY-MM-DD`), for sharing: the "← All murmurs" back link above the same note. A reading view: the usual black ground with the glow at 40% and held still while scrolling, the usual header, and a footer cut down to the copyright line.
 - Named "Murmurs" in English and 「隨筆」 in Chinese (nav, heading, and the back link "← 全部隨筆").
 - Written in Chinese only and marked lang="zh-Hant" in both languages; only the page chrome translates.
-- Data: one Markdown file per murmur, `murmurs/YYYY-MM-DD.md` with a `title` in its front matter, listed in `murmurs/index.json`. Drafts sit in `murmurs/drafts/` (git-ignored, because the repo is public) and show only on localhost, marked "Draft" / 「草稿」.
+- Data: one Markdown file per note, `murmurs/YYYY-MM-DD.md` (add -2, -3 for more notes on one day), listed in `murmurs/index.json`. Drafts sit in `murmurs/drafts/` (git-ignored, because the repo is public) and show only on localhost, marked "Draft" / 「草稿」.
 
 ## Experience timeline (homepage, after the dial, before the footer)
 - Three lines, newest on the left (so the current role is in view as soon as the map pins), with entries evenly spaced in time order (268px slots on desktop, 230px on phones) from `timeline` in content.js. Each entry has a `lane` and prints its own dates. Dates come from the CV, his posts, or him directly; the current employer is not named and no internal metrics appear.

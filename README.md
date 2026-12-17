@@ -23,7 +23,7 @@ Webber Hsu（徐偉博）的個人網站，中英雙語：<https://tsuwebber.git
 | `works.html`、`works.js` | 專案頁 |
 | `works/*.html`、`projects.js`、`project.js` | 各專案的介紹頁，內容在 `projects.js` |
 | `blog.html`、`blog.js`、`posts.json` | Blog 頁，列出 Medium 與 Substack 的全部文章 |
-| `murmurs.html`、`murmurs.js`、`murmurs/` | Murmur（中文顯示「隨筆」）頁，一篇一個 Markdown 檔 |
+| `murmurs.html`、`murmurs.js`、`murmurs/` | Murmur（中文顯示「隨筆」）頁，stream 形式，一則一個 Markdown 檔 |
 | `markdown.js` | 把 Markdown 轉成 HTML，Murmur 頁和專案頁共用 |
 | `peek.js` | 連結的預覽卡片 |
 | `scripts/sync-posts.mjs` | 把 Medium、Substack 的新文章同步進 `posts.json` |
@@ -61,9 +61,11 @@ node scripts/sync-posts.mjs
 
 ## 新增一篇 Murmur
 
-1. 草稿放 `murmurs/drafts/YYYY-MM-DD.md`，開頭寫 `title`。草稿不會進 git，只有本機預覽看得到。
+隨筆頁是 stream：每則全文直接顯示，不用標題，編號照日期自動排。
+
+1. 草稿放 `murmurs/drafts/YYYY-MM-DD.md`，直接寫內文就好。同一天要寫第二則，就加 `-2`，例如 `2026-12-17-2.md`。草稿不會進 git，只有本機預覽看得到。
 2. 定稿後把檔案移到 `murmurs/`，再把檔名加進 `murmurs/index.json`。
-3. push 之後就會上線，單篇連結是 `murmurs.html?p=YYYY-MM-DD`。
+3. push 之後就會上線，單則連結是 `murmurs.html?p=YYYY-MM-DD`。
 
 ## 新增內容
 

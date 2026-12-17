@@ -1,8 +1,9 @@
-// Murmurs: short takes, one Markdown file each.
-//   murmurs.html                 the list, newest first, grouped by year
-//   murmurs.html?p=YYYY-MM-DD    one murmur in full
+// Murmurs: a stream of short notes, one Markdown file each, shown in full.
+//   murmurs.html                 every note, newest first
+//   murmurs.html?p=YYYY-MM-DD    one note on its own, to share
 // Files:
-//   murmurs/YYYY-MM-DD.md   the file name is the date; front matter holds the title
+//   murmurs/YYYY-MM-DD.md   the file name is the date (add -2, -3 for more on one day);
+//                           a title in front matter is optional
 //   murmurs/index.json      the published file names
 //   murmurs/drafts/         git-ignored; shown only on localhost, marked as drafts
 (function () {
@@ -24,10 +25,14 @@
       var head = /^---\r?\n([\s\S]*?)\r?\n---/.exec(src);
       var title = head && /^title:\s*(.+)$/m.exec(head[1]);
       var key = f.name.replace(/\.md$/, "");
-      return { id: key, date: key.slice(0, 10), title: title ? title[1].trim() : key, src: src, draft: f.draft };
+      return { id: key, date: key.slice(0, 10), title: title ? title[1].trim() : "", src: src, draft: f.draft, n: f.n };
     });
   }
-  function files(dir, names, draft) { return names.map(function (n) { return { dir: dir, name: n, draft: draft }; }); }
+  // Published notes are numbered in date order, #1 the oldest; drafts carry no number.
+  function files(dir, names, draft) {
+    var key = function (n) { return n.replace(/\.md$/, ""); };
+    return names.slice().sort(function (a, b) { return key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0; }).map(function (name, i) { return { dir: dir, name: name, draft: draft, n: draft ? 0 : i + 1 }; });
+  }
   // The preview server lists a folder's files, so drafts need no index of their own.
   function drafts() {
     if (!LOCAL) return Promise.resolve([]);
@@ -36,26 +41,13 @@
     }).catch(function () { return []; });
   }
 
-  function draftTag(m, ui) { return m.draft ? '<span class="murmur-draft">' + esc(ui.draft) + "</span>" : ""; }
-  function listHTML(ui) {
-    var years = [], byYear = {};
-    items.forEach(function (m) {
-      var y = m.date.slice(0, 4);
-      if (!byYear[y]) { byYear[y] = []; years.push(y); }
-      byYear[y].push(m);
-    });
-    return years.map(function (y) {
-      return '<section class="year" aria-labelledby="y' + y + '"><h2 class="year-h" id="y' + y + '">' + y + '</h2><ol class="posts">' +
-        byYear[y].map(function (m) {
-          return '<li class="post"><a href="murmurs.html?p=' + encodeURIComponent(m.id) + '">' +
-            '<span class="post-meta"><time datetime="' + esc(m.date) + '">' + esc(m.date.slice(5).replace("-", ".")) + "</time></span>" +
-            '<span class="post-title"><span lang="zh-Hant">' + esc(m.title) + "</span>" + draftTag(m, ui) + "</span></a></li>";
-        }).join("") + "</ol></section>";
-    }).join("");
-  }
-  function oneHTML(m, ui) {
-    return '<article class="murmur"><h1 class="murmur-h" lang="zh-Hant">' + esc(m.title) + "</h1>" +
-      '<p class="murmur-date"><time datetime="' + esc(m.date) + '">' + esc(m.date.replace(/-/g, ".")) + "</time>" + draftTag(m, ui) + "</p>" +
+  function noteHTML(m, ui) {
+    var meta = '<a class="murmur-link" href="murmurs.html?p=' + encodeURIComponent(m.id) + '"><time datetime="' + esc(m.date) + '">' +
+      esc(m.date.replace(/-/g, ".")) + "</time></a>" +
+      (m.n ? '<span class="murmur-n">#' + m.n + "</span>" : "") +
+      (m.draft ? '<span class="murmur-draft">' + esc(ui.draft) + "</span>" : "");
+    return '<article class="murmur" id="' + esc(m.id) + '"><p class="murmur-meta">' + meta + "</p>" +
+      (m.title ? '<h2 class="murmur-h" lang="zh-Hant">' + esc(m.title) + "</h2>" : "") +
       '<div class="murmur-body" lang="zh-Hant">' + window.MD.render(m.src, location.href) + "</div></article>";
   }
 
@@ -66,10 +58,11 @@
     var back = id === null ? "" : '<a class="murmur-back" href="murmurs.html">← ' + esc(ui.back) + "</a>";
     if (failed) { el.innerHTML = back + note(ui.failed); return; }
     if (!items) return;
-    if (id === null) { el.innerHTML = items.length ? listHTML(ui) : note(ui.empty); }
-    else if (items.length) {
-      document.title = items[0].title + " · Webber Hsu";
-      el.innerHTML = back + oneHTML(items[0], ui);
+    if (id === null) {
+      el.innerHTML = items.length ? '<div class="murmur-stream">' + items.map(function (m) { return noteHTML(m, ui); }).join("") + "</div>" : note(ui.empty);
+    } else if (items.length) {
+      document.title = ui["murmur.h"] + " " + items[0].date.replace(/-/g, ".") + " · Webber Hsu";
+      el.innerHTML = back + '<div class="murmur-stream">' + noteHTML(items[0], ui) + "</div>";
     } else { el.innerHTML = back + note(ui.missing); }
     S.wake();
   }
