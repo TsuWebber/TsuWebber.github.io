@@ -148,25 +148,23 @@
     rotorEl.querySelectorAll(".seg").forEach(function (g) { g.classList.toggle("is-active", +g.getAttribute("data-seg") === active); });
   }
 
-  function setActive(i, inHub) {
+  function setActive(i) {
     if (i !== active) {
       active = i;
       var ui = UI[lang];
       document.querySelectorAll("[data-core-name]").forEach(function (el) { el.textContent = orbitName(CATS[i]); });
     }
-    document.querySelectorAll(".bar [data-cat-link]").forEach(function (a) { a.classList.toggle("is-current", inHub && a.getAttribute("data-cat-link") === CATS[i]); });
   }
 
   // Scroll position -> dial angle. Each quarter holds still at the pointer while its
   // section is read, then the dial turns on toward the next one as that section ends.
   function readScroll() {
     if (!blocks.length) return;
-    var anchor = window.innerHeight * 0.42, pos = 0, inHub = false;
+    var anchor = window.innerHeight * 0.42, pos = 0;
     var N = CATS.length, first = blocks[0].getBoundingClientRect(), last = blocks[N - 1].getBoundingClientRect();
     if (anchor < first.top) pos = 0;
     else if (anchor >= last.bottom) pos = N - 1;
     else {
-      inHub = true;
       for (var i = 0; i < N; i++) {
         // A section's stretch runs to the next section's top, so the gap between them still turns the dial.
         var top = blocks[i].getBoundingClientRect().top;
@@ -180,7 +178,7 @@
       }
     }
     rotTarget = -STEP * pos;
-    setActive(Math.min(N - 1, Math.round(pos)), inHub);
+    setActive(Math.min(N - 1, Math.round(pos)));
   }
 
   function stepDial() {
@@ -236,7 +234,7 @@
     }).join("");
     blocks = CATS.map(function (c) { return document.getElementById(c); });
     active = -1; readScroll();
-    if (active < 0) setActive(0, false);
+    if (active < 0) setActive(0);
   }
 
   // Drag to turn: the dial follows the pointer, then the page scrolls to the quarter it settles on.

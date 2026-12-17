@@ -222,7 +222,7 @@ Quiet, warm, singular.
 - A 1px Near Ring pill holding two pill buttons (EN / 中). Inactive: Far Dust text, brightens to Ink on hover. Active (aria-pressed): Ink fill, Void text. Switching language never replays the load animation.
 
 ### Navigation
-- Fixed to the top (20px vertical padding; 14px below 960px). Transparent at the top of the page; once the page scrolls it takes a 66% black veil with a 14px blur and a ring-3 hairline beneath, so links stay legible over the coloured background. Its height is published as --bar-h, which offsets the sticky dial and every anchor landing. Wordmark in Ink, 17px 500, sentence case. Links are the three pillars, then Experience and Blog (Build · Think · Learn · Experience · Blog); there is no About section, because the hero, the timeline and the writing say who he is, 14px tracked .16em uppercase labels in Dust, Ink on hover. The pillar whose part is open on the dial is Ink with a 1px gold rule beneath. Pillar links never scroll to separate sections: they turn the dial. Below 960px the links wrap to a full-width second row at 12px.
+- Fixed to the top (20px vertical padding; 14px below 960px). Transparent at the top of the page; once the page scrolls it takes a 66% black veil with a 14px blur and a ring-3 hairline beneath, so links stay legible over the coloured background. Its height is published as --bar-h, which offsets the sticky dial and every anchor landing. Wordmark in Ink, 17px 500, sentence case. Links are the three pages only (Projects · Blog · Murmurs); homepage sections have no header shortcuts, and the wordmark leads home. There is no About section, because the hero, the timeline and the writing say who he is. 14px tracked .16em uppercase labels in Dust, Ink on hover; the current page is Ink with a 1px gold rule beneath.
 
 ### Hero
 Centred, and only three things: the name in the page's language (English shows "Webber Hsu" in wide-thin display; Chinese shows only 徐偉博 at weight 200 with .12em tracking, and the header wordmark follows the same rule), then one motto line in Dust ("I build, write and wander to build a deeper understanding of the world :)" / 「做產品、寫文章、流浪，對這個世界建立深度的理解:)」), then one row of hashtags (#Product #Workflow #Exploration #Basketball #TrailRun / #產品 #工作流 #探索 #籃球 #越野跑, from `tags` in content.js) in Dust. No links (they live in the footer only), no tagline, no button. Each hashtag carries one small line icon (cube, three linked nodes, compass, basketball, mountain with a dotted trail): 26px, 1.4 stroke in Dust with round caps, alternating above and below their tag with a small nudge and tilt set in content.js. They are decoration, not controls, so nothing changes on hover. Each floats on its own slow loop (7s plus 1.1s per icon, offset starts): up to 7px up, 2px sideways and 5° of sway, so they never move in step. Reduced motion: still. Below 560px, where the row wraps, every icon sits straight above its own tag with no nudge.
@@ -303,7 +303,7 @@ No load animation. The only continuous motion is the dial turning with scroll (e
 
 ## Small screens
 - Touch screens: language buttons, work links, "More on…", story links and blog filters all reach 44px of tap area without changing their look; hover colours are off on touch so a tapped title never stays gold. Link arrows travel with the last word of their title. Chinese hashtags break 3 + 2.
-- The menu has two levels: a small "Home" / 「首頁」 label over the four homepage places (Build, Think, Learn, Experience) at a modest size; then Blog, the one link that changes page, larger and set off by a hairline; and at the bottom a 2x2 grid of outside links (LinkedIn, GitHub, Medium, Substack) at 15px, so contact is one tap away.
+- The menu lists the three pages (Projects, Blog, Murmurs) as large links, and at the bottom a 2x2 grid of outside links (LinkedIn, GitHub, Medium, Substack) at 15px, so contact is one tap away.
 - The open menu makes the rest of the page inert and keeps Tab inside the header; opening it from the keyboard moves focus to the first link.
 - The blog subtitle counts the posts the filter shows.
 - The homepage frame loop sleeps when nothing is moving and wakes on scroll, resize, pointer or key input.
@@ -312,13 +312,12 @@ No load animation. The only continuous motion is the dial turning with scroll (e
 - Below 560px the English name scales with the screen width so "Webber Hsu" stays on one line; the motto is balanced, and in Chinese it breaks only at punctuation.
 - Footer links sit in two columns with 10px of tap padding; the Heptabase invite takes its own row.
 - Below 360px the header nav tightens (11px, 12px gaps) so all five links fit.
-- 961 to 1180px: the seven header links tighten (.08em tracking, s3 gaps) to stay on one line.
 
 ## Projects page (works.html; nav label "Projects" / 「專案」)
 - Same shell and column as the Blog page, with the same text-tab filter: All / Products / Cases （全部 / 產品 / 案例）. Two sections: "Products" / 「產品」 (every Build work: homepage picks first, then finished before planned) and "Cases" / 「案例」 (`past` in content.js).
 - Each row: the year in the date column; the name at 17px, linking to the project page, or else to its first outside link (with a small grey out-arrow), or plain Dust text when there is none; a one-line intro (`short` in content.js, cut down from `summary`) at 15px Dust; then the remaining outside links (live app, GitHub, deck, story) as a 13px Far Dust line, underlined in ring-2 and gold only on hover. No dots, status, caps metadata, rankings or long summaries on this page.
 - Past-project write-ups come only from his Medium posts and LinkedIn; nothing is added that those don't say.
-- Homepage Build ends with "All projects" / 「全部專案」 linking here (Think and Learn still link out). Nav: Projects / 專案 sits before Blog; in the phone menu both are the large page links under the hairline.
+- Homepage Build ends with "All projects" / 「全部專案」 linking here (Think and Learn still link out). Nav: Projects / 專案 sits before Blog.
 
 ## Project pages (works/<id>.html)
 - One page per project, linked by "About this project" / 「看專案介紹」 (Ink with a gold underline, no ↗: the ↗ marks links that leave the site) as the first link on its card on the homepage and the Work page. Two so far: PM Workflow Skills and Referee Aide.

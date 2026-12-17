@@ -5,7 +5,6 @@
   var btn = document.querySelector("[data-menu]");
   if (!bar || !btn) return;
   var LABEL = { open: { en: "Open menu", zh: "打開選單" }, close: { en: "Close menu", zh: "關閉選單" } };
-  var HOME = { en: "Home", zh: "首頁" };
   // The menu also carries the main outside links, so contact is one tap away on a phone.
   var ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg>';
   var ext = bar.querySelector("[data-menu-ext]"), links = (window.HUB && window.HUB.links) || {};
@@ -23,8 +22,6 @@
     document.documentElement.classList.toggle("menu-open", open);
     btn.setAttribute("aria-expanded", String(open));
     btn.setAttribute("aria-label", LABEL[open ? "close" : "open"][lang()]);
-    var label = bar.querySelector("[data-menu-label]");
-    if (label) label.textContent = HOME[lang()];
   }
   btn.addEventListener("click", function (e) { set(!bar.classList.contains("is-open"), e.detail === 0); });   // keyboard opens move focus into the list
   // Tab cycles within the header (wordmark, language, menu button, links) while the menu is open.

@@ -704,19 +704,13 @@ html[lang="zh-Hant"] .motto { word-break: keep-all; }   /* Chinese breaks at the
 .tl-more .timeline.is-list { padding-left: 0; margin-top: var(--s2); }
 .tl-more .timeline.is-list::before { display: none; }
 
-/* ---------- Menu, two levels (960px and below) ----------
-   Top: "Home" and the four places on the homepage, at a modest size.
-   Then Blog, the one link that changes page, large and set apart.
+/* ---------- Menu (960px and below) ----------
+   Top: the three pages (Projects, Blog, Murmurs), large.
    Bottom: the outside links, small, so contact is one tap away. */
-.menu-label, .menu-ext { display: none; }
+.menu-ext { display: none; }
 @media (max-width: 960px) {
-  .bar nav .menu-label {
-    display: block; margin-bottom: 4px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3);
-  }
   .bar nav a { font-size: clamp(1.6rem, 7vw, 2rem); padding: 9px 0; }
-  /* Projects and Blog change page: larger, set apart from the homepage places by a hairline. */
   .bar nav a.nav-page { font-size: clamp(2.2rem, 10vw, 2.9rem); }
-  .bar nav a[href$="works.html"] { margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--ring-3); }
   .bar nav .menu-ext {
     display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s3); margin-top: auto; padding-top: var(--s4);
   }
@@ -1199,11 +1193,5 @@ html[lang="zh-Hant"] .foot-ai { display: none; }
   .murmur-body { font-size: 17px; line-height: 1.95; }
 }
 
-/* Narrow desktops: seven nav links tighten so the header stays on one line. */
-@media (min-width: 961px) and (max-width: 1180px) {
-  .bar { letter-spacing: .08em; gap: var(--s3); }
-  .bar nav { gap: var(--s3); }
-  .wordmark { white-space: nowrap; }
-}
 /* Short phones: the open menu scrolls rather than cutting off its last links. */
 @media (max-width: 960px) { .bar nav { overflow-y: auto; } }

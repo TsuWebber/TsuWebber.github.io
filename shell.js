@@ -14,7 +14,7 @@
   var SHARED = {
     en: {
       wordmark: "Webber Hsu",
-      "nav.build": "Build", "nav.think": "Think", "nav.learn": "Learn", "nav.exp": "Experience", "nav.work": "Projects", "nav.blog": "Blog", "nav.murmur": "Murmurs",
+      "nav.work": "Projects", "nav.blog": "Blog", "nav.murmur": "Murmurs",
       "foot.h": "Elsewhere", "foot.meta": "Taipei",
       status: { live: "Live", built: "Built", planned: "Planned" },
       pending: "Private for now", readMore: "Read the story", details: "About this project",
@@ -22,7 +22,7 @@
     },
     zh: {
       wordmark: "徐偉博",
-      "nav.build": "實作", "nav.think": "思考", "nav.learn": "學習", "nav.exp": "經歷", "nav.work": "專案", "nav.blog": "部落格", "nav.murmur": "Murmur",
+      "nav.work": "專案", "nav.blog": "部落格", "nav.murmur": "Murmur",
       "foot.h": "其他地方", "foot.meta": "台北",
       status: { live: "上線中", built: "已完成", planned: "規劃中" },
       pending: "目前不公開", readMore: "看這段的文章", details: "看專案介紹",
