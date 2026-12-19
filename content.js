@@ -26,10 +26,10 @@ window.HUB = {
 
   // Experience timeline, shown left to right in this order (oldest first).
   // lane: "main" (school and work), "side" (programmes and clubs), "interest" (things done for their own sake). type: work | school | program | award | life. "now" marks the current role.
-  // Phones show education and work in full and fold the rest; fold: true folds a main-line entry, show: true keeps another one out.
+  // Phones show a short pick and fold the rest behind "Show N more": main-line entries show unless fold: true; others fold unless show: true.
   // Dates come from the CV and the Medium posts. The current employer is deliberately not named.
   timeline: [
-    { lane: "main", from: "2021.09", to: "2025.06", type: "school",
+    { fold: true, lane: "main", from: "2021.09", to: "2025.06", type: "school",
       title: { en: "BBA, Statistics", zh: "統計學系 學士" },
       org: { en: "National Chengchi University, Taipei", zh: "國立政治大學" } },
     { lane: "side", from: "2021.09", to: "2023.01", type: "program",
@@ -37,7 +37,7 @@ window.HUB = {
       org: { en: "Maker In College", zh: "大學新創平台" },
       cover: "img/covers/maker.webp",
       link: "https://medium.com/@webber52543363/%E7%A4%BE%E5%9C%98-%E5%A4%A7%E5%AD%B8%E6%96%B0%E5%89%B5%E5%B9%B3%E5%8F%B0-%E6%B4%BB%E5%8A%9B%E6%BB%BF%E8%BC%89%E7%9A%84%E5%A4%A2%E6%83%B3%E5%AF%A6%E8%B8%90%E5%9C%B0-e1023fcee9c1" },
-    { show: true, lane: "interest", from: "2021", to: "ongoing", type: "life", icon: "basketball",
+    { show: true, lane: "interest", from: "2021.09", to: "ongoing", type: "life", icon: "basketball",
       title: { en: "Basketball Referee", zh: "籃球裁判" } },
     { lane: "side", from: "2022.01", to: "2023.06", type: "program",
       title: { en: "Career Ambassador", zh: "職涯大使" },
@@ -59,7 +59,7 @@ window.HUB = {
               zh: "從百位申請者中選出，9 天拜訪 4 間新創、3 間成熟企業與 2 所大學。" },
       cover: "img/covers/dream-big.webp",
       link: "https://medium.com/@webber52543363/dream-big-go-crazy-51f55e775235" },
-    { lane: "main", from: "2023.07", to: "2023.10", type: "work",
+    { fold: true, lane: "main", from: "2023.07", to: "2023.10", type: "work",
       title: { en: "Expert Development Specialist", zh: "專家開發專員" },
       org: { en: "Takeit", zh: "Takeit 伸手牌" } },
     { lane: "side", from: "2023.08", to: "2024.07", type: "program",
@@ -88,7 +88,7 @@ window.HUB = {
       org: { en: "IHH", zh: "桓竑智聯 IHH" },
       cover: "img/covers/ihh.webp",
       link: "https://medium.com/@webber52543363/ihh-%E8%BB%9F%E9%AB%94%E6%96%B0%E5%89%B5%E5%AF%A6%E7%BF%92%E5%88%86%E4%BA%AB-4e40589bf974" },
-    { lane: "main", from: "2025.01", to: "2025.06", type: "school",
+    { fold: true, lane: "main", from: "2025.01", to: "2025.06", type: "school",
       title: { en: "MBA Exchange", zh: "MBA 交換" },
       org: { en: "Montpellier Business School, France", zh: "法國蒙彼利埃商學院" } },
     { lane: "interest", from: "2025.03", to: "2025.04", type: "life", icon: "shell",
@@ -99,12 +99,12 @@ window.HUB = {
     { lane: "interest", from: "2025.05", to: "2025.05", type: "life", icon: "dive",
       title: { en: "Advanced Open Water Certification", zh: "考取 AOW 進階潛水證照" },
       org: { en: "Egypt", zh: "埃及" } },
-    { lane: "interest", from: "2025.07", to: "2025.07", type: "life", icon: "lotus",
+    { show: true, lane: "interest", from: "2025.07", to: "2025.07", type: "life", icon: "lotus",
       title: { en: "Ten-Day Vipassana Retreat", zh: "十日內觀" },
       org: { en: "Chiayi, Taiwan", zh: "嘉義" },
       cover: "img/covers/vipassana.webp",
       link: "https://medium.com/@webber52543363/%E5%8D%81%E6%97%A5%E5%85%A7%E8%A7%80-%E4%B8%80%E5%A0%B4%E7%9B%B4%E8%A6%96%E8%BA%AB%E5%BF%83%E7%9A%84%E5%BF%83%E9%9D%88%E6%89%8B%E8%A1%93-2569bee86789" },
-    { lane: "interest", from: "2025.12", to: "2025.12", type: "life", icon: "crow",
+    { show: true, lane: "interest", from: "2025.12", to: "2025.12", type: "life", icon: "crow",
       title: { en: "Walked the Kumano Kodo", zh: "走過熊野古道" },
       org: { en: "Japan", zh: "日本" } },
     { lane: "main", from: "2026.01", to: "now", type: "work",
@@ -112,9 +112,9 @@ window.HUB = {
       org: { en: "A leading pet-brand group, Taipei", zh: "寵物品牌集團，台北" },
       note: { en: "Sole owner of the OMS, lead on the IMS and CDP, and a collaborator on the CMS, the consumer website and the retailer site.",
               zh: "獨立負責 OMS，主責 IMS 與 CDP，並協作 CMS、2C 官網與 2R（零售）專站。" } },
-    { lane: "interest", from: "2026.03", to: "ongoing", type: "life", icon: "trail",
+    { show: true, lane: "interest", from: "2026.03", to: "ongoing", type: "life", icon: "trail",
       title: { en: "Trail Running", zh: "越野跑" } },
-    { lane: "side", from: "2026.05", to: "2026.11", type: "program",
+    { show: true, lane: "side", from: "2026.05", to: "2026.11", type: "program",
       title: { en: "PM Mentee", zh: "PM 組學員" },
       org: { en: "The Mentorship, Cohort 8", zh: "曼陀號第 8 屆" },
       cover: "img/covers/mentorship.webp",
