@@ -182,6 +182,23 @@ window.HUB = {
       ]
     },
     {
+      id: "runner-numbers",
+      page: "works/runner-numbers.html",
+      orbit: "build", mag: 2,
+      name: { en: "Runner Numbers", zh: "跑者的數字" },
+      status: "live", year: { en: "2026", zh: "2026" },
+      short: { en: "An interactive guide for new runners to the 27 numbers on a running watch, told as a scrolling story.", zh: "給跑步新手的互動網站，跟著故事往下滑，看懂 27 個跑步數字。" },
+      summary: {
+        en: "An interactive guide for new runners, in Chinese: follow one runner through a run, a night's sleep and four weeks of training, and learn what 27 running numbers mean and what to do with your own.",
+        zh: "給跑步新手的互動網站：跟著主角跑一趟、睡一晚、練四週，看懂 27 個跑步數字，再換成自己的數字來用。"
+      },
+      stack: { en: "HTML · CSS · GitHub Pages", zh: "HTML · CSS · GitHub Pages" },
+      links: [
+        { label: { en: "Open the guide", zh: "打開網站" }, url: "https://runner-numbers.github.io/", peek: "img/side/runner-numbers.webp" },
+        { label: { en: "Source on GitHub", zh: "GitHub 原始碼" }, url: "https://github.com/runner-numbers/runner-numbers.github.io" }
+      ]
+    },
+    {
       id: "flexbox-rpg",
       page: "works/flexbox-rpg.html",
       orbit: "build", mag: 2,

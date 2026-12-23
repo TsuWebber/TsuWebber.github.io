@@ -59,6 +59,66 @@ window.HUB_PROJECTS = {
     ]
   },
 
+  "runner-numbers": {
+    lead: {
+      en: "An interactive guide that teaches new runners to read their own numbers. You follow one runner through a run, a night's sleep and four weeks of training, and each number appears only when they need it.",
+      zh: "教跑步新手看懂自己數字的互動網站。跟著主角跑一趟、睡一晚、練四週，每個名詞都在主角遇到問題時才出現。"
+    },
+    sections: [
+      {
+        h: { en: "What you can do after it", zh: "看完能做什麼" },
+        list: [
+          { en: "Before a run: set your own heart rate zones and know whether today is easy or hard.", zh: "跑前：設定自己的心率區間，知道今天是輕鬆跑還是強度課。" },
+          { en: "During a run: control the effort by heart rate and feel, not by pace.", zh: "跑中：用心率和體感控制強度，不被配速牽著走。" },
+          { en: "After a run: see what the run trained, and decide whether tomorrow is a run or a rest.", zh: "跑後：看懂這趟練到什麼，決定明天練或休。" },
+          { en: "Each week: read the trend and decide whether to add, hold or cut back.", zh: "每週：看趨勢，決定下週加量、維持或減量。" }
+        ]
+      },
+      {
+        h: { en: "Nine parts, one story", zh: "九段故事" },
+        steps: [
+          { name: { en: "Before heading out", zh: "出門前" }, text: { en: "Max heart rate and heart rate zones. Everyone's ceiling is different, so don't copy a friend's number.", zh: "最大心率、心率區間。每個人的天花板不同，不能照抄朋友的數字。" } },
+          { name: { en: "Starting too fast", zh: "起跑太快" }, text: { en: "Pace, heart rate and effort. If you can't finish a sentence, slow down.", zh: "配速、心率、體感。講不完一句話，就放慢。" } },
+          { name: { en: "Slowing down", zh: "慢下來" }, text: { en: "Aerobic and anaerobic. Keep most runs easy; one hard session a week is enough.", zh: "有氧與無氧。大部分輕鬆跑，強度課一週一次就夠。" } },
+          { name: { en: "Heavy steps", zh: "腳步變重" }, text: { en: "Cadence and stride length. At the same speed, a shorter stride feels lighter.", zh: "步頻、步幅。速度不變，步子縮小一點，腳就輕了。" } },
+          { name: { en: "After the run", zh: "跑完" }, text: { en: "Training load and recovery time. The harder the run, the longer the rest.", zh: "訓練負荷、恢復時間。練得越重，休得越久。" } },
+          { name: { en: "A night's sleep", zh: "睡一覺" }, text: { en: "Sleep stages. After a bad night, swap the hard session for an easy run or rest.", zh: "睡眠階段。沒睡好，強度課改成輕鬆跑或休息。" } },
+          { name: { en: "The next morning", zh: "隔天早上" }, text: { en: "Resting heart rate and HRV, read together with how your body feels.", zh: "靜止心率、HRV，再加上身體的感覺，決定今天怎麼練。" } },
+          { name: { en: "Four weeks later", zh: "四週後" }, text: { en: "Weekly distance, pace at the same heart rate and VO2 Max. Look at the trend, not one day.", zh: "週跑量、同心率配速、VO2 Max。看四週的方向，不看一天的好壞。" } },
+          { name: { en: "Putting on the watch", zh: "戴上手錶" }, text: { en: "How a Forerunner 165 combines all of this into scores. The scores are a quick look; your body decides.", zh: "看 Forerunner 165 怎麼把前面的數字合成分數。分數幫你快速看，決定還是看身體。" } }
+        ]
+      },
+      {
+        h: { en: "How each part works", zh: "每一段怎麼進行" },
+        wide: true,
+        flow: {
+          stages: [
+            { n: "1", title: { en: "Feel it", zh: "先有感覺" }, text: { en: "A scrolling story where the runner hits a problem", zh: "捲動故事，主角遇到一個問題" }, skills: [] },
+            { n: "2", title: { en: "Try it", zh: "自己試" }, text: { en: "Change one condition and see what happens", zh: "調整一個條件，看結果怎麼變" }, skills: [] },
+            { n: "3", title: { en: "See the pattern", zh: "看出規律" }, text: { en: "Compare the results side by side", zh: "把不同條件的結果排在一起比" }, skills: [] },
+            { n: "4", title: { en: "Take the rule", zh: "帶走規則" }, text: { en: "One sentence and three things to do", zh: "一句話，加三個做法" }, skills: [] },
+            { n: "5", title: { en: "Make it yours", zh: "換成你的" }, text: { en: "Enter your own numbers and use them in a question", zh: "輸入自己的數字，再用它做一題判斷" }, skills: [] }
+          ],
+          base: { name: { en: "Note cards", zh: "筆記卡" }, text: { en: "Every part leaves a card, and a summary explains all 27 terms, to save as an image or a PDF", zh: "每段收一張筆記卡，總整理列出 27 個名詞，可以存成圖片或 PDF" } }
+        }
+      },
+      {
+        h: { en: "Where it stands", zh: "目前狀態" },
+        p: {
+          en: "All nine parts are online, in Traditional Chinese only. The numbers come from simplified models made for teaching and haven't been reviewed by a professional, so they aren't training or medical advice.",
+          zh: "九段都已上線。模擬數值來自簡化的教學模型，還沒有請專業的人看過，不能當成訓練或醫療建議。"
+        }
+      },
+      {
+        h: { en: "How it's built", zh: "技術" },
+        p: {
+          en: "Plain HTML, CSS and JavaScript with no build step, deployed on GitHub Pages. The numbers you enter stay in your own browser.",
+          zh: "純 HTML、CSS、JavaScript，沒有建置步驟，部署在 GitHub Pages。你填的數字只存在自己的瀏覽器裡。"
+        }
+      }
+    ]
+  },
+
   "flexbox-rpg": {
     lead: {
       en: "A small browser game for learning CSS Flexbox: a monster attacks with a scrambled layout, and you break the spell by typing the right Flexbox values before time runs out.",
