@@ -85,6 +85,8 @@
       });
       document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
       renderLinks(ui);
+      var owner = document.querySelector(".foot-meta > span");   // the year in the HTML is only the no-script fallback
+      if (owner) owner.textContent = "© " + new Date().getFullYear() + " Webber Hsu";
       if (render) render(ui);
     }
     document.querySelectorAll("[data-lang]").forEach(function (b) {
