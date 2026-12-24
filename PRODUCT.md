@@ -34,7 +34,6 @@ delegated：純靜態 HTML / CSS / Vanilla JS，不需建置步驟，部署在 G
   - LinkedIn / 履歷 — 專業身分。
   - 外部連結統一整理在 Webber 的 portaly.cc 頁面（確切網址待提供）。
 - 首頁草圖（規劃書）：定位標語 → 外部連結 → Things I've Built → Things I've Written → Things I've Learned → About → Explore（可選）。導覽：Work | Writing | About。
-- 規劃書原文：`C:\Users\11030\OneDrive\文件\personal-hub-plan.md`。
 
 ## Capabilities and Constraints
 
