@@ -17,30 +17,38 @@ window.HUB_PROJECTS = {
 
   "lifeos": {
     lead: {
-      en: "A life dashboard that puts your past, present and future in one place: look back at the road you've walked, run this quarter's goals day to day, and imagine three possible futures.",
-      zh: "把過去、現在、未來放在同一個地方的人生儀表板：回顧走過的路、管理這一季的目標，並展望三種可能的人生。"
+      en: "Choose the three things you care about most, and move a step closer every week. LifeOS breaks your north stars into goals for the year and the quarter, then keeps them alive with a five-minute weekly check-in.",
+      zh: "選出最在乎的三件事，每週往前一步。LifeOS 把你的北極星拆成這一年、這一季的目標，再用每週五分鐘的 check-in，確認自己還走在路上。"
     },
     sections: [
       {
         h: { en: "The problem", zh: "要解決的問題" },
         list: [
-          { en: "Plenty of experience that never joins up: several jobs and projects, interests you can't let go of, and no clear sense of what you're good at or truly care about.", zh: "經歷很多，卻連不成一條線：換過幾份工作、做過不少專案，也有放不下的興趣，卻說不出自己擅長什麼、真正熱衷什麼。" },
-          { en: "Busy every day, unsure where it's heading: goals set at the start of the year never line up with daily work, and health, family and interests get pushed aside.", zh: "每天都很忙，卻不確定在往哪走：年初訂的目標和每天在做的事對不上，健康、家人和興趣總被擱在一旁。" },
-          { en: "Only a vague picture of the future, and little thought about any path other than the current one.", zh: "對未來只有模糊的想像，也很少想過眼前這條路以外的可能。" },
-          { en: "Reflection lives in a diary, goals in a to-do app and the future in your head, so the whole picture never comes together.", zh: "回顧寫在日記、目標放在待辦、未來留在腦海裡，人生被拆在不同地方，就拼不出完整的自己。" }
+          { en: "Busy every day, unsure where it's heading: the week goes by, and it's hard to say how much closer you are to the life you want.", zh: "每天都很忙，卻不確定在往哪走：一週過去，說不出自己離想要的生活近了多少。" },
+          { en: "Goals set in January, forgotten by March: a long list that never gets opened again, while health, family and interests are squeezed out by work.", zh: "年初訂的目標，三月就忘了：列了很多，之後卻沒再打開過，健康、家人和興趣也總被工作擠到一旁。" },
+          { en: "Wanting a change without knowing what you want: several jobs and plenty of attempts that never join up into a direction.", zh: "想改變，卻說不出想要什麼：換過工作、試過不少事，還是連不成一條線。" }
         ]
       },
       {
-        h: { en: "Past, present, future", zh: "過去、現在、未來" },
+        h: { en: "From north star to this week", zh: "從北極星，走到這一週" },
         wide: true,
         flow: {
           stages: [
-            { n: { en: "Past", zh: "過去" }, title: "Wayfinding Map", text: { en: "Work, relationships and learning on one timeline, to see what keeps drawing you in and which choices turned things.", zh: "把工作、感情、學習的經歷放上同一條時間軸，看出哪些事讓你一再投入、哪些決定牽動了後來的轉折。" }, skills: [{ name: { en: "Look back", zh: "回顧" }, subs: [{ en: "timeline", zh: "時間軸" }, { en: "turning points", zh: "轉折點" }] }] },
-            { n: { en: "Present", zh: "現在" }, title: "Goals", text: { en: "OKRs break the year into measurable results for this quarter, then into what to move each week and day.", zh: "用 OKR 把年度目標拆成這一季可衡量的關鍵結果，再拆到每週、每天要推進的行動。" }, skills: [{ name: "OKR", subs: [{ en: "year", zh: "年" }, { en: "quarter", zh: "季" }, { en: "month", zh: "月" }, { en: "week", zh: "週" }, { en: "day", zh: "日" }] }] },
-            { n: { en: "Future · coming soon", zh: "未來・即將推出" }, title: "Odyssey Plan", text: { en: "Three possible five-year lives side by side: the current path, a backup if it disappears, and one with no limits at all.", zh: "同時想像三種五年人生：現在這條路、這條路消失時的備案、不考慮任何現實限制的狂想。" }, skills: [{ name: { en: "Three paths", zh: "三條路" }, subs: [{ en: "current", zh: "現在" }, { en: "backup", zh: "備案" }, { en: "wild card", zh: "狂想" }] }] }
+            { n: { en: "Once a year", zh: "一年一次" }, title: { en: "North stars", zh: "北極星" }, text: { en: "Pick one to three directions that matter most, in order, and write this year's goal for each.", zh: "先選一到三個最在乎的方向，依重要程度排序，再替每一個寫下今年的目標。" } },
+            { n: { en: "Every quarter", zh: "每季一次" }, title: { en: "Quarterly goals", zh: "這一季的目標" }, text: { en: "Break the year into goals and measurable key results, each showing the north star it serves.", zh: "把年度目標拆成這一季的目標和能衡量的關鍵結果，每一條都看得到它對齊哪個北極星。" } },
+            { n: { en: "Every week", zh: "每週五分鐘" }, title: { en: "Weekly check-in", zh: "每週 check-in" }, text: { en: "Update everything on one screen, then note a high, a low and next week's top three.", zh: "一個畫面更新完所有進度，留下一個亮點、一個卡點，和下週最重要的三件事。" }, loopTo: true },
+            { n: { en: "Week and quarter", zh: "每週、每季" }, title: { en: "Look back", zh: "復盤" }, text: { en: "The weekly notes gather themselves, so a review starts from what happened rather than memory.", zh: "每週的紀錄自動整理在一起，復盤時不用靠記憶。" }, loopFrom: true }
           ],
-          base: { name: { en: "8 areas of life", zh: "八個人生面向" }, text: { en: "Learning, interests, work, fulfilment, quality of life, health, money and relationships: work is only one of them", zh: "學習成長、個人興趣、工作職涯、自我實現、生活品質、身心健康、財富累積、人際關係：工作只是其中之一" } }
+          loop: { en: "What you learn shapes the next week", zh: "看見的事，帶進下一週" }
         }
+      },
+      {
+        h: { en: "Not sure what your north star is?", zh: "還不知道北極星是什麼？" },
+        list: [
+          { en: "Wayfinding Map: work, learning, interests and relationships on one timeline, to see what keeps drawing you in.", zh: "Wayfinding Map：把工作、學習、興趣和人際放上同一條時間軸，看出哪些事讓你一再投入。" },
+          { en: "Eight areas of life for ideas: learning, interests, work, fulfilment, quality of life, health, money and relationships. No need to cover them all.", zh: "從八個面向找靈感：學習成長、個人興趣、工作職涯、自我實現、生活品質、身心健康、財富累積、人際關係。不用全選。" },
+          { en: "Odyssey Plan (coming soon): imagine three different five-year lives.", zh: "Odyssey Plan（即將推出）：想像三種不同的五年人生。" }
+        ]
       },
       {
         h: { en: "Built on proven methods", zh: "背後的方法" },

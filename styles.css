@@ -873,6 +873,10 @@ html[lang="zh-Hant"] .layer-name { letter-spacing: .1em; font-size: 14px; }
   :is(.flow[style*="--cols:3"], .flow[style*="--cols:4"]) .flow-dot { top: 2px; }
   :is(.flow[style*="--cols:3"], .flow[style*="--cols:4"]) .flow-n { position: static; display: block; margin-bottom: 4px; }
   :is(.flow[style*="--cols:3"], .flow[style*="--cols:4"]) .flow-band { grid-row: auto; grid-column: 1 !important; }
+  /* stacked: the loop is a dashed note under the last stage, not a bracket */
+  :is(.flow[style*="--cols:3"], .flow[style*="--cols:4"]) .flow-loop { grid-row: auto; grid-column: 1 !important; justify-self: start; height: auto; margin: 0 0 0 26px; padding: 7px 12px; border: 1.5px dashed var(--gold); border-radius: 8px; }
+  :is(.flow[style*="--cols:3"], .flow[style*="--cols:4"]) .flow-loop::before { display: none; }
+  :is(.flow[style*="--cols:3"], .flow[style*="--cols:4"]) .flow-loop span { position: static; transform: none; padding: 0; white-space: normal; }
 }
 
 /* Links with a preview get the same quiet hint as the timeline's story links. */

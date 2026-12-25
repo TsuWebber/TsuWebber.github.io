@@ -141,10 +141,10 @@ window.HUB = {
       orbit: "build", mag: 1,
       name: { en: "LifeOS", zh: "LifeOS" },
       status: "live", year: { en: "2026", zh: "2026" },
-      short: { en: "A life dashboard across eight areas of life, from the road you've walked to OKRs for today.", zh: "橫跨八個人生面向的人生儀表板，從回顧走過的路到把年度 OKR 拆到每天。" },
+      short: { en: "Choose the three things you care about most, and move a step closer every week.", zh: "選出最在乎的三件事，每週往前一步。" },
       summary: {
-        en: "A life dashboard across eight areas of life: a map of the road you've walked, OKRs from the year down to today, and soon three possible five-year futures.",
-        zh: "橫跨八個人生面向的人生儀表板：回顧走過的路、用 OKR 把年度目標拆到每天，之後還能並排想像三種五年人生。"
+        en: "Choose the three things you care about most, and move a step closer every week: north stars become goals for the year and quarter, kept alive by a five-minute weekly check-in.",
+        zh: "選出最在乎的三件事，每週往前一步：把北極星拆成這一年、這一季的目標，再用每週五分鐘的 check-in 持續推進。"
       },
       stack: { en: "HTML · Supabase · Vercel", zh: "HTML · Supabase · Vercel" },
       links: [{ label: { en: "Open live app", zh: "打開線上版" }, url: "https://lifeos.cards/welcome", peek: "img/side/lifeos.webp" }]
