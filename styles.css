@@ -1186,9 +1186,18 @@ html[lang="zh-Hant"] .foot-ai { display: none; }
 .murmur-body li + li { margin-top: .4em; }
 .murmur-body blockquote { padding-left: 1.3em; color: var(--ink-2); }
 .murmur-body blockquote p { margin: 0; }
-.murmur-body figure a { display: block; }
+.murmur-body figure a { display: block; cursor: zoom-in; }
 .murmur-body figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .murmur-body hr { border: 0; height: 1px; background: var(--ring-3); margin-block: var(--s4); }
+
+/* A picture opened large, over the page. The picture never drops below 960px wide, so phones pan it. */
+html:has(.pic-view[open]) { overflow: hidden; }
+.pic-view { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; }
+.pic-view::backdrop { background: rgb(0 0 0 / .88); }
+.pic-pan { display: flex; width: 100%; height: 100%; box-sizing: border-box; padding: 64px var(--gutter); overflow: auto; overscroll-behavior: contain; }
+.pic-pan img { flex: none; display: block; margin: auto; width: auto; height: auto; min-width: 960px; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; }
+.pic-close { position: absolute; top: 10px; right: 14px; width: 44px; height: 44px; padding: 0; border: 1px solid var(--ring-1); border-radius: 50%; background: var(--void); color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
+.pic-close:hover { color: var(--gold); }
 
 /* Reading view (one murmur): the usual ground with its glow dimmed and held still, the usual
    header, and a footer cut down to the copyright line. */

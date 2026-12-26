@@ -10,8 +10,8 @@
   "use strict";
   var S = window.SHELL, esc = S.esc;
   var UI = S.strings({
-    en: { skip: "Skip to murmurs", "murmur.h": "Murmurs", back: "All murmurs", draft: "Draft", empty: "Nothing here yet.", missing: "This murmur isn’t here.", failed: "Couldn’t load the murmurs. Try again in a moment." },
-    zh: { skip: "跳到內容", "murmur.h": "隨筆", back: "全部隨筆", draft: "草稿", empty: "這裡還沒有內容。", missing: "找不到這一篇。", failed: "內容載入失敗，請稍後再試。" }
+    en: { skip: "Skip to murmurs", "murmur.h": "Murmurs", back: "All murmurs", draft: "Draft", empty: "Nothing here yet.", missing: "This murmur isn’t here.", failed: "Couldn’t load the murmurs. Try again in a moment.", close: "Close" },
+    zh: { skip: "跳到內容", "murmur.h": "隨筆", back: "全部隨筆", draft: "草稿", empty: "這裡還沒有內容。", missing: "找不到這一篇。", failed: "內容載入失敗，請稍後再試。", close: "關閉" }
   });
   var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var id = new URLSearchParams(location.search).get("p");   // null on the list
@@ -66,6 +66,32 @@
     } else { el.innerHTML = back + note(ui.missing); }
     S.wake();
   }
+
+  // A picture opens large over the page. On a phone it stays wide enough to read and pans sideways.
+  // A click with a modifier key still follows the link to the file.
+  var view = null;
+  function openPicture(img) {
+    if (!view) {
+      view = document.createElement("dialog");
+      view.className = "pic-view";
+      view.innerHTML = '<div class="pic-pan"><img alt=""></div><button type="button" class="pic-close"><span aria-hidden="true">×</span></button>';
+      view.addEventListener("click", function (e) { if (e.target.tagName !== "IMG") view.close(); });
+      document.body.appendChild(view);
+    }
+    var big = view.querySelector("img"), pan = view.firstChild;
+    big.src = img.src; big.alt = img.alt;
+    view.setAttribute("aria-label", img.alt);
+    view.lastChild.setAttribute("aria-label", UI[S.lang()].close);
+    view.showModal();
+    pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
+    pan.scrollTop = 0;
+  }
+  document.querySelector("[data-murmurs]").addEventListener("click", function (e) {
+    var img = e.target.closest("figure a") && e.target.closest("figure").querySelector("img");
+    if (!img || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.HTMLDialogElement) return;
+    e.preventDefault();
+    openPicture(img);
+  });
 
   S.start(UI, render);
   Promise.all([get("murmurs/index.json").then(JSON.parse), drafts()])

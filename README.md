@@ -65,7 +65,7 @@ node scripts/sync-posts.mjs
 
 1. 草稿放 `murmurs/drafts/YYYY-MM-DD.md`，直接寫內文就好。同一天要寫第二則，就加 `-2`，例如 `2026-12-17-2.md`。草稿不會進 git，只有本機預覽看得到。
 2. 定稿後把檔案移到 `murmurs/`，再把檔名加進 `murmurs/index.json`。
-3. 要放圖片，就把檔案放進 `img/murmurs/`，再在內文單獨一行寫 `![圖片說明](img/murmurs/檔名.webp)`。點圖會開啟原尺寸。
+3. 要放圖片，就把檔案放進 `img/murmurs/`，再在內文單獨一行寫 `![圖片說明](img/murmurs/檔名.webp)`。點圖會在原頁放大。
 4. push 到 `main` 之後就會上線，單則連結是 `murmurs.html?p=YYYY-MM-DD`。
 
 ## 新增內容
