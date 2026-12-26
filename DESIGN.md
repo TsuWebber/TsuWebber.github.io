@@ -283,6 +283,7 @@ No load animation. The only continuous motion is the dial turning with scroll (e
 ## Murmurs page (murmurs.html)
 - A stream of short, casual notes, not essays. Same shell and 680px column as the Blog page; no subtitle, no filter yet.
 - Stream: every note in full, newest first, split by ring-3 hairlines (s5 above and below). Each note opens with a 13px Far Dust line: the date (YYYY.MM.DD, which links to the note on its own), its number (#1 is the oldest published note), and "Draft" / 「草稿」 on drafts. Then the text at 17px/1.95 in Ink (16px/1.9 on phones). No titles; an optional `title` renders as a small 1.25rem heading.
+- Pictures: full column width, 10px corners, no caption; a click opens the full-size file in a new tab. Files live in `img/murmurs/`; only pictures from this site render.
 - One note (`murmurs.html?p=YYYY-MM-DD`), for sharing: the "← All murmurs" back link above the same note. A reading view: the usual black ground with the glow at 40% and held still while scrolling, the usual header, and a footer cut down to the copyright line.
 - Named "Murmurs" in English and 「隨筆」 in Chinese (nav, heading, and the back link "← 全部隨筆").
 - Written in Chinese only and marked lang="zh-Hant" in both languages; only the page chrome translates.

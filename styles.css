@@ -1186,6 +1186,8 @@ html[lang="zh-Hant"] .foot-ai { display: none; }
 .murmur-body li + li { margin-top: .4em; }
 .murmur-body blockquote { padding-left: 1.3em; color: var(--ink-2); }
 .murmur-body blockquote p { margin: 0; }
+.murmur-body figure a { display: block; }
+.murmur-body figure img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .murmur-body hr { border: 0; height: 1px; background: var(--ring-3); margin-block: var(--s4); }
 
 /* Reading view (one murmur): the usual ground with its glow dimmed and held still, the usual
